@@ -82,21 +82,10 @@ computational environmental management research.
 # Executive Summary {#executive-summary .unnumbered}
 
 **Problem Statement**\
-Farmers have the critical challenge of selecting crop that maximize
-yield while preserving soil health and minimizing environmental impacts.
-Soil conditions - measured through nutrients such as nitrogen (N),
-phosphorus (P), potassium (K), and pH - plays a key role in crop growth.
-Howeverm comprehensive soil testing can be costly ad time-consuming,
-making it difficult for farmers to make informed decision on which crop
-is best suited for their field.
+Accurately predicting crop types based on soil parameters is essential for optimizing agricultural planning and improving crop yield. Traditional methods often rely on experience rather than data-driven insights. This project focuses on identifying which soil features most strongly influence crop selection. 
 
 **Project Aim and Focus**\
-The project leverages machine learning techniques to help farmers choose
-the most suitable crops based on soil metrics and identify the single
-most important soil feature that has the strongest predictive
-performance for classifying crop types. By predicting the optimal crop
-based on soil metrics, farmers can enhance their productivity, ensure
-sustainable land use, and improve their economic outcomes.
+The project leverages machine learning techniques to evaluate predictive performance of individual soil parameters (N, P, K, pH) in determining crop type and identify the single most predictive feature. The focus is on building interpretable machine learning models for multiclass classification and extracting actionable insights from soil data. 
 
 **Raw data used**\
 The project uses a dataset (`soil_measures.csv`) which includes the
@@ -153,41 +142,26 @@ for their fields based on limited soil data.
 The aim of this project is to support farmers in selecting the most
 appropriate crops by leveraging machine learning techniques to analyse
 the soil data and predict the crop type that would thrive best in the
-given soil conditions. The focus is on identifying relationships between
-soil properties and crop suitability, thereby enabling data-driven
-informed decision making while minimizing the need for extensive soil
-testing. This project will also identify the single most important soil
-feature that has the strongest predictive performance for classifying
-crop types. By predicting the optimal crop based on soil metrics,
-farmers can enhance their productivity, ensure sustainable land use, and
-improve their economic outcomes. The objective is to build predictive
-machine learning models that can accurately classify the optimal crop
-type and determine the most influential soil feature driving this
-predictions.
+given soil conditions. *The primary focus is on identifying the single soil parameter that has the strongest predictive performance for classifying crop types.* By understanding which soil metric is most influential in predicting the optimal crop, farmers can prioritize monitoring that parameter, reduce unnecessary soil tests, and make more informed decisions.
 
 **Methodology**\
 The project applies multi-class classification machine learning models
 to predict crop suitability from soil parameters. Key steps include:
 
-**- Data Exploration and Preprocessing**\
-Understanding the feature distribution in the dataset, handling missing
-values, and preparing the data for modelling.
+**- Data Exploration and Preprocessing** Understanding the feature distribution in the dataset, handling missing values, and preparing the data for modelling.
 
-**- Feature Analysis and Selection**\
-Analyzing the importance and contribution of individual soil parameters
-to crop selection.
+**- Feature Analysis and Selection** Analyzing the importance and contribution of individual soil parameters to crop selection.
 
-**- Model Selection, Development and Training**  Choosing appropriate
+**- Model Selection, Development and Training** Choosing appropriate
 machine learning algorithms, training, and tuning hyperparameters for
-optimal performance of the machine learning models such as Decision
-Trees, Random Forests, and Gradient Boosting Classifiers.
+optimal performance of the machine learning models is required.
 
-**- Model Evaluation and Training**  Assessing model performance using
-metrics such as accurracy, precision, recall, and F1-score to evaluate
+**- Model Evaluation and Training** Assessing model performance using
+metrics such as Accuracy, Precision, Recall, and F1-score to evaluate
 the effectiveness of the models in predicting crop types.
 
-**- Feature Importance**  Identifying the single most influential soil
-feature that drives the predictions and contributes significantly for
+**- Feature Importance** Identifying the single most influential soil
+parameter that drives the predictions and contributes significantly for
 determining crop suitability, providing actionable insights for farmers.
 
 The outcome of this study demonstrates how data-driven approaches can
@@ -218,12 +192,7 @@ tasks, and visualizing results.
 ```{r loading libraries, message = FALSE, warning = FALSE}
 
 # Operational libraries
-library(tidyverse)    # Data manipulation and visualization 
-library(data.table)   # Efficient large dataset handling
-library(skimr)        # Data summarization
-library(janitor)      # Data cleaning
-library(mice)         # Handling missing data
-library(recipes)      # Data preprocessing
+library(tidyverse)    # Data manipulation and visualization
 
 # Visualization
 library(ggplot2)      # Powerful and flexible plotting 
@@ -231,19 +200,8 @@ library(kableExtra)   # Table styling
 library(corrplot)     # Correlation plots
 
 # Modelling
-library(caret)        # Model building
-library(randomForest) # Random Forest
-library(xgboost)      # XGBoost
-library(e1071)        # SVM (Support Vector Machine)
-library(rpart)        # Recursive partitioning and Regression Trees
-library(ranger)       # Faster implementaion of RF 
+library(nnet)         # Multinomial Logistic Regression Model
 
-# Modelling evaluation and metrics
-library(ModelMetrics) # Performance Metrics 
-library(pROC)         # ROC and AUC curves 
-library(DALEX)        # Model explainability: 
-library(ingredients)  # Aligns with DALEX
-library(vip)          # Visualizing feature importance 
 
 ```
 
@@ -281,6 +239,7 @@ understand the data types, ranges, and distributions of each feature.
 
 # Rename the columns for better readability 
 colnames(soil_data) <- c("N", "P", "K", "pH", "crop")
+
 # Check the structure and no.of unique crop type of the dataset
 str(soil_data)
 length(unique(soil_data$crop))
@@ -388,9 +347,9 @@ outlier_summary <- function (x) {
   
   df <- data.frame(
     Q1 = Q1, Q3 = Q3, IQR = IQR,
-    Lower_than_IQR = lower, 
+    Lower_threshold = lower, 
     Median = Median,
-    Upper_than_IQR = upper,
+    Upper_threshold = upper,
     Num_Outlier_Lower = outlier_lower, 
     Num_Outlier_Upper = outlier_upper
     )
@@ -415,12 +374,14 @@ The outlier analysis reveals that each soil parameter has a varying number of ou
 - Both Phosphorous (P) and Potassium (K) have a significant number of upper bound outliers, with 138 and 200 outliers respectively.
 - The pH parameter has a smaller number of outliers, with 18 lower bound and 39 upper bound outliers, suggesting that extreme pH values are less common but still present in the dataset. 
 
+Furthermore, the outliers are further investigated by visualizing their distribution across different crop types to understand if certain crops are more associated with extreme soil conditions. This can provide insights into whether specific crops tend to thrive in fields with unusual soil measurements. 
+
 ```{r outlier by crop type}
 
 # Reshape the outlier summary table for visualization
 outlier_long <- outlier_table %>%
-  select(parameter, Lower_than_IQR, Median, Upper_than_IQR) %>%
-  pivot_longer(cols = c(Lower_than_IQR, Median, Upper_than_IQR),
+  select(parameter, Lower_threshold, Median, Upper_threshold) %>%
+  pivot_longer(cols = c(Lower_threshold, Median, Upper_threshold),
                names_to ="Quantile",
                values_to = "Value")
 
@@ -437,32 +398,180 @@ soil_data %>%
                  color = Quantile), 
              inherit.aes = FALSE, linewidth = 0.7, alpha = 0.9) +
   facet_wrap(~ parameter, scales = "free") +
-  scale_color_manual(values = c(Lower_than_IQR = "orange", Median = "green", Upper_than_IQR = "red")) +
-  scale_linetype_manual(values = c(Lower_than_IQR = "dashed", Median = "solid", Upper_than_IQR = "dashed")) +
+  scale_color_manual(values = c(Lower_threshold = "orange", 
+                                Median = "green", 
+                                Upper_threshold = "red")) +
+  scale_linetype_manual(values = c(Lower_threshold = "dashed", 
+                                   Median = "solid", 
+                                   Upper_threshold = "dashed")) +
   labs(title = "Outliers in Soil Parameters by Crop Type",
        x = "Crop Type",
        y = "Value") +
-  coord_flip() +
-  theme_minimal() 
-  
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 90, hjust = 0.5, size = 7))
 
 ```
-The box plots of soil parameters by crop type show that the outliers are distributed across various crop types rather than being concentrated in specific crops. There is no clear pattern between the presence of outliers and certain crop types, but no single crop type consistently exhibits extreme values across all soil parameters. This indicates that extreme soil conditions can occur in fields growing different types of crops and that the presence of outliers is not limited to a particular crop. 
+The box plots of soil parameters by crop type show that,
+
+- The outliers present are mostly upper bound outliers for Phosphorous (P), and Potassium (K), while pH has both lower and upper bound outliers and evenly distributed across the crop type. Nitrogen (N) does not exhibit any outliers.
+- The upper bound outliers of Phosphorous (P), and Potassium (K) are being concentrated in specific crops such as grapes and apple. 
+This indicates that extreme soil conditions can occur in fields growing different types of crops and the soil parameters can vary significantly even within the same crop type. 
 
 ### EDA Outcomes and Insights
+The exploratory data analysis reveals that,
 
-This distribution suggests that farmers growing different crops may encounter diverse soil conditions, which could impact crop performance and yield. The outliers are likely to represent field with unusual soil conditions or measurements, and their presence should be carefully considered when building predictive models to ensure robust performance across different crop types. This indicates that the outliers should be retained in the dataset for model training, as they may provide valuable information about the variability in soil conditions across different fields and crops. Therefore, picking a model that is robust to outliers will be important for this project.
-
-
-
-
+- There are three soil parameters variables that are numerical and one target variable `crop` that is categorical and has even frequency distribution of 100 for all the 22 unique crop type, indicating a diverse range of crops in the dataset.
+- There are no missing and duplicate values in the dataset, indicating that the credibility of the data is good and does not require any imputations or corrections.
+- The soil parameters exhibit varying distributions, with Nitrogen (N), Phosphorous (P), and Potassium (K) showing right-skewed distributions, while pH appears to be normally distributed. 
+- The correlation analysis indicates that there is a medium  correlations between the soil parameters Phosphorous (P) and Potassium (K), suggesting that field with higher levels of P and K tend to have higher levels of both nutrients.
+- The outliers are mostly upper bound, particularly in Phosphorous (P) and Potassium (K), suggesting that some fields have unusual soil conditions that are particular to specific crop type - grapes and apple. This indicates that the outliers should be retained in the dataset for model training, as they may provide valuable information about the variability in soil conditions across different fields and crops.
 
 # Machine Learning Models
+The EDA analysis suggests that farmers growing different crops may encounter diverse soil conditions. The outliers are likely to represent field with unusual soil conditions or measurements, and their presence should be carefully considered when building predictive models to ensure robust performance across different crop types. Therefore, picking a model that is robust to outliers will be important for this project.
+
+The model development process involves selecting appropriate machine learning algorithms, training the models on the preprocessed data, and tuning hyperparameters for optimal performance. The models are evaluated using metrics such as accuracy, precision, recall, and F1-score to assess their effectiveness in predicting crop types.
+
+In the initial phase, baseline models are built using all the features to establish a benchmark for performance. Subsequently, feature importance analysis is conducted to identify the single most influential soil feature that drives the predictions. This feature is then used to build simplified models, which are compared against the baseline models to evaluate their performance.
+
+**Model Selection**\
+Given the multi-class classification nature of the problem and aim is on evaluating the predictive performance of individual soil parameters (N, P, K, pH) in determining the crop type and identifying the single most predict soil parameter, Logistic Regression model is run on target variable with each soil parameters (N, P, K, pH). 
+
+In this dataset, the target variable `crop` has 22 unique classes with equal distribution, indicating a multi-class classification problem. The models - `Logistic Regression` will be trained to predict the crop type based on each soil parameters (N, P, K, pH). Each model are evaluated based on the model metric and identify the best soil parameter for predicting the optimal crop type.
+
+**Data Split and Model Training**\
+The dataset is split into training and testing sets to evaluate model performance on unseen data. A common split ratio is 70% for training and 30% for testing. The models are trained using the training set, and hyperparameter tuning is performed using grid search or random search methods to optimize model performance.
+
+```{r data split}
+
+# Set seed for reproducibility
+set.seed(123)           
+
+# Split into training and test datasets
+train_index <- sample(seq_len(nrow(soil_data)), size = 0.7 * nrow(soil_data))
+train_data <- soil_data[train_index, ]
+test_data <- soil_data[-train_index, ]
+
+# Checking the dimension of the train and test data
+dim(train_data)
+dim(test_data)
+
+# Checking the class distribution of the train and test datasets
+table(train_data$crop)
+table(test_data$crop)
+
+```
+The dataset is split into training (70%) and testing (30%) sets, ensuring that the distribution of the target variable `crop` is maintained in both sets. This stratified splits helps in building robust models that can generalize well to unseen data. Now the split data is use for our model predictions. 
+
+**Model Metric and Evaluation**\
+Selected models are evaluated using accuracy, precision, recall, and F1-score to assess their performance in predicting crop types using the soil parameters. Confusion matrices are also generated to visualize the model's classification performance across different crop classes. In this session, we define functions for calculating model evaluation metrics and visualizing variable importance of the model. 
+
+Although we calculate all the metric, we evaluate the model using the f1-score in the end, as f1 score has more weight in the end.
+
+``` {r model eval func}
+
+# Funciton to calculate metrics
+model_metrics <- function(true, predicted) {
+  # Confusion Matrix
+  cm <- table(True = true, Predicted = predicted)
+  
+  # Accuracy
+  accuracy <- sum(diag(cm)) / sum(cm)
+  
+  # Precision
+  precision <- diag(cm) / colSums(cm)
+  precision[is.na(precision)] <- 0   # if divided by 0
+  
+  # Recall
+  recall <- diag(cm) / rowSums(cm)
+  recall[is.na(recall)] <- 0         # if divided by 0
+  
+  # F1_score
+  f1 <- 2 * ((precision * recall) / (precision + recall))
+  f1[is.na(f1)] <- 0                 # if divided by 0
+  
+  # Data Frame to store the metrics
+  metrics <- data.frame(
+    Accuracy = accuracy,
+    Precision = mean(precision),
+    Recall = mean(recall),
+    F1_score = mean(f1)
+  )
+  
+  return(metrics)
+  
+}
+
+```
 
 
 
-# Machine Learning Model - After Feature Engineering (maybe required)
+# Machine Learning Model 
+The machine learning models are built using the training dataset, and their performance is evaluated on the testing dataset. The models are trained using the soil parameters (N, P, K, pH) as features to predict the crop type. 
 
-# Results and Discussion
+## Logistic Regression
+Multinomial logistic regression model is built using the function `multinom()` from the `nnet` package and looped with every soil feature/parameter to evaluate the performance using the model metrics. 
+
+```{r logistic regression, message = FALSE, warning = FALSE}
+
+# Creating an empty df to store the metrics results
+feature_performance <- data.frame()
+features <- c("N", "P", "K", "pH")
+
+# Building a model via looping over the features
+for (feature in features) {
+  # Training the model
+  model <- multinom(as.formula(paste("crop ~ ", feature)), data = train_data, trace = FALSE)
+  
+  # Predict the model using test data
+  pred <- predict(model, newdata = test_data[, feature, drop = FALSE])
+  
+  # Calculate Metrics
+  metrics <- model_metrics(test_data$crop, pred)
+  metrics$Feature <- feature
+  
+  # Append to the feature_performance 
+  feature_performance <- rbind(feature_performance, metrics)
+}
+
+# Print the feature wise metrics results
+  kable(feature_performance, caption = "Soil Parameter - wise Model Performance") %>%
+          kable_styling(full_width = F, position = "center")
+
+```
+
+#Result
+
+```{r results}
+
+# Identifying the best feature based on f1-score
+best_row <- feature_performance[which.max(feature_performance$F1_score), ]
+
+# Create a best_predictive_feature dictionary
+best_predictive_feature <- list(
+  Feature = best_row$Feature,
+  Score = best_row$F1_score
+)
+
+best_predictive_feature_df <- data.frame(
+  Feature = best_row$Feature,
+  Score = best_row$F1_score
+)
+
+print(best_predictive_feature)
+
+# Display the best feature
+kable(best_predictive_feature_df, caption = "Best feature for predicting crop type") %>%
+          kable_styling(full_width = F, position = "center")
+
+```
 
 # Conclusion, Recommendations & Next Steps
+
+
+
+
+
+
+
+
+ 
