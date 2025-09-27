@@ -18,15 +18,6 @@ editor_options:
     wrap: 72
 ---
 
-Identify the single feature that has the strongest predictive
-performance for classifying crop types.
-
-Find the feature in the dataset that produces the best score for
-predicting "crop". From this information, create a variable called
-best_predictive_feature, which: Should be a dictionary containing the
-best predictive feature name as a key and the evaluation score (for the
-metric you chose) as the value.
-
 # Table of Contents {.unnumbered}
 
 [Statements](#statements)\
@@ -45,6 +36,16 @@ metric you chose) as the value.
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
+
+***Note: The Sowing Seeds project is part of a broader initiative that
+involves running extensive machine learning models. As the author is
+still developing and refining these models, the project is being
+published in stages. The top sections of this document are written with
+reference to the overarching goals of the full project. The anticipated
+results, conclusions, and recommendations section (inclusive of the
+executive summary) reflects the stage-wise progress made so far. A
+comprehensive final version will be released upon completion of all
+stages.***
 
 # Statements {#statements .unnumbered}
 
@@ -82,10 +83,19 @@ computational environmental management research.
 # Executive Summary {#executive-summary .unnumbered}
 
 **Problem Statement**\
-Accurately predicting crop types based on soil parameters is essential for optimizing agricultural planning and improving crop yield. Traditional methods often rely on experience rather than data-driven insights. This project focuses on identifying which soil features most strongly influence crop selection. 
+Accurately predicting crop types based on soil parameters is essential
+for optimizing agricultural planning and improving crop yield.
+Traditional methods often rely on experience rather than data-driven
+insights. This project focuses on identifying which soil
+parameters/features most strongly influence crop selection.
 
 **Project Aim and Focus**\
-The project leverages machine learning techniques to evaluate predictive performance of individual soil parameters (N, P, K, pH) in determining crop type and identify the single most predictive feature. The focus is on building interpretable machine learning models for multiclass classification and extracting actionable insights from soil data. 
+The project leverages machine learning techniques to evaluate predictive
+performance of individual soil parameters (N, P, K, pH) in determining
+crop type and identify the single most influential soils
+parameter/feature. The focus is on building machine learning models for
+multiclass classification and extracting actionable insights from soil
+data.
 
 **Raw data used**\
 The project uses a dataset (`soil_measures.csv`) which includes the
@@ -122,47 +132,82 @@ promoting sustainable agricultural practices.
 
 # Introduction {#introduction}
 
-Every growing season, farmers have the critical decision making task of
-selecting the most suitable crop for their fields. The key determinants
-of the crop selection is the soil health, which can be quantified by
-measuring essential soil nutrients level. Each crop has an optimal range
-of soil parameters that ensures maximum yields and productivity, thereby
-guaranteeing the economic returns while preserving the soil health.
+Agriculture is the backbone of food security, yet crop planning
+decisions are often based on intuition or traditional practices rather
+than scientific evidence. Every growing season, farmers have the
+critical decision making task of selecting the most suitable crop for
+their fields without a clear understanding of how soil chemistry affects
+crop performance, leading to mismatches between crop requirements and
+soil properties. Such mismatches can result in reduced yields,
+inefficient use of resources, and unsustainable farming practices.
 
-The choice of crop directly influences their economic returns, soil
-health, and environmental sustainability. Given the variability in soil
-conditions and the high cost and time associated with comprehensive
-field testing, farmers often face challenges in making informed decision
-about crop selection and require guidance on which crop are best suited
-for their fields based on limited soil data.
+Accurately predicting crop types from soil parameters — such as Nitrogen
+(N), Phosphorous (P), Potassium (K), and pH — offers a more systematic
+and reliable method of aligning crop choice with soil conditions. By
+leveraging machine learning approaches, we can move from
+experience-driven decision-making to data-driven agricultural planning,
+enabling farmers to maximize yield, optimize fertilizer use, and
+contribute to sustainable land management.
 
 # Aim and Methodology of this Project {#aim-and-methodology-of-this-project}
 
 **Aim and Focus**\
-The aim of this project is to support farmers in selecting the most
-appropriate crops by leveraging machine learning techniques to analyse
-the soil data and predict the crop type that would thrive best in the
-given soil conditions. *The primary focus is on identifying the single soil parameter that has the strongest predictive performance for classifying crop types.* By understanding which soil metric is most influential in predicting the optimal crop, farmers can prioritize monitoring that parameter, reduce unnecessary soil tests, and make more informed decisions.
+The primary objective of this project is to determine which soil
+parameter most strongly influences crop type selection. To achieve this,
+the project employs multi-class classification techniques, where the
+target variable - crop type represents different agricultural products.
+
+The focus areas are:
+
+-   Identifying the single most influential soil parameter (N, P, K, pH)
+    independently with the crop type.
+-   Comparing model performance when using individual features versus
+    combined features.
+-   Extracting actionable insights that highlight the importance of
+    specific soil nutrients in crop cultivation.
+-   Demonstrating the role of machine learning in advancing precision
+    agriculture and sustainable farming practices.
+
+This dual focus on technical model development and practical
+agricultural implications ensures that the outcomes are relevant both
+academically and in real-world agricultural systems.
 
 **Methodology**\
 The project applies multi-class classification machine learning models
 to predict crop suitability from soil parameters. Key steps include:
 
-**- Data Exploration and Preprocessing** Understanding the feature distribution in the dataset, handling missing values, and preparing the data for modelling.
-
-**- Feature Analysis and Selection** Analyzing the importance and contribution of individual soil parameters to crop selection.
-
-**- Model Selection, Development and Training** Choosing appropriate
-machine learning algorithms, training, and tuning hyperparameters for
-optimal performance of the machine learning models is required.
-
-**- Model Evaluation and Training** Assessing model performance using
-metrics such as Accuracy, Precision, Recall, and F1-score to evaluate
-the effectiveness of the models in predicting crop types.
-
-**- Feature Importance** Identifying the single most influential soil
-parameter that drives the predictions and contributes significantly for
-determining crop suitability, providing actionable insights for farmers.
+-   **Data Exploration and Preprocessing** - Understanding the feature
+    distribution in the dataset, handling missing values, and preparing
+    the data for modelling. - Conducted descriptive statistics and
+    visualization of soil parameters. - Identified outliers in N, P, K,
+    and pH, simulating real-world soil variability. - Encoded the
+    categorical target variable (crop) for compatibility with machine
+    learning algorithms.
+-   **Feature Analysis and Selection** - Analyzing the importance and
+    contribution of individual soil parameters to crop selection. -
+    Analyzed the distribution and variance of each soil parameter. -
+    Investigated correlations between features and crop classes. -
+    Selected each feature individually to assess independent predictive
+    power.
+-   **Model Selection, Development and Training** - Implemented machine
+    learning models suitable for multi-class classification, including:
+    -   Logistic Regression (multinomial setting)
+    -   Decision Trees
+    -   Random Forest Classifiers
+    -   Support Vector Machines (SVM)
+    -   Trained separate models for each soil feature (N, P, K, pH).
+    -   Built combined-feature models to evaluate improvements over
+        single-feature models.
+-   **Model Evaluation and Training** - Assessed performance using
+    metrics appropriate for multi-class classification:
+    -   Accuracy
+    -   Precision, Recall, F1-score (per class and macro-averaged)
+    -   Confusion Matrix for misclassification analysis
+    -   Compared results across features and models to identify the most
+        influential parameter.
+-   **Feature Importance Extraction** - For ensemble models (Random
+    Forest), calculated feature importance scores. - Cross-validated
+    findings with independent feature-level predictive results.
 
 The outcome of this study demonstrates how data-driven approaches can
 empower farmers to make informed decisions about crop selection based on
@@ -176,7 +221,29 @@ distribution in the dataset `soil_measure.csv` (downloaded from the
 Datacamp website and referenced on Kaggle website
 [here](https://www.kaggle.com/datasets/mohamedmostafa259/soil-measures)).
 
-This includes, - examining the range, central tendancy, and variability
+**Dataset Description**
+
+The analysis uses the dataset soil_measures.csv, which contains soil
+chemical properties and corresponding recommended crops. Each row in the
+dataset represents an agricultural field sample, described by the
+following variables:
+
+-   **Nitrogen (`N`):** A key nutrient promoting leafy growth and
+    chlorophyll production.
+-   **Phosphorous (`P`):** Vital for root development, seed formation,
+    and energy transfer.
+-   **Potassium (`K`):** Supports water regulation, disease resistance,
+    and protein synthesis.
+-   **Soil acidity/alkalinity (`pH`):** Governs nutrient availability
+    and microbial activity.
+-   **Crop Type (`crop`) :** A categorical field denoting the crop
+    recommended for that soil condition.
+
+This dataset provides a foundation for examining how soil chemistry
+correlates with agricultural outcomes and for building models that
+predict suitable crops based on soil characteristics.
+
+This includes, - examining the range, central tendency, and variability
 of each soil parameter. - identifying and handling missing or duplicate
 values to ensure data quality - preparing the dataset which includes
 feature scaling, encoding, and any necessary transformation for
@@ -184,8 +251,8 @@ facilitating accurate predictive modelling.
 
 ## Load required libraries
 
-First, loading the libraries and packages in R that are needed for
-predicting `Sowing Success` project. The selected libraries provide
+First, loading the libraries and packages in R that are needed for the
+success of the `Sowing Success` project. The selected libraries provide
 functions for handling data, building and performing machine learning
 tasks, and visualizing results.
 
@@ -200,8 +267,8 @@ library(kableExtra)   # Table styling
 library(corrplot)     # Correlation plots
 
 # Modelling
+library(caret)        # Splitting dataset into train and test data 
 library(nnet)         # Multinomial Logistic Regression Model
-
 
 ```
 
@@ -214,7 +281,7 @@ performing EDA.
 
 ```{r data loading}
 
-path <- "D:/Study/Machine Learning/Projects/Completed projects for GitHub/Precision-Modelling-in-Agriculture/Data/soil_measures.csv"
+path <- "D:/Study/Machine Learning/Projects/Completed projects for GitHub/Sowing-Success-How-Machine-Learning-Helps-Farmers-Select-the-Best-Crops/Data/soil_measures.csv"
 
 # load the dataset
 soil_data <- read.csv(path)
@@ -252,33 +319,65 @@ kable(summary(soil_data), caption = "Descriptive Statistics of Soil Measurement 
   kable_styling(full_width = F, position = "left")
 
 ```
-This dataset contains 2200 rows and 5 columns. The features `N`, `P`, `K`, and `pH` are numerical variables representing soil nutrients levels, while `crop` is a categorical variable indicating the crop type. The `crop` variable has even frequency distribution of 100 for all the 22 unique crop type, indicating a diverse range of crops in the dataset.
 
-The summary statistics provide insights into the central tendency and variability of each soil parameter. From the descriptive statistics table, the distribution of the soil parameters shows their ranges and variability. For instance, 
-- Nitrogen (N) content ranges from 0 to 140, with a mean of approximately 53.5, indicating a wide variation in nitrogen levels across different fields. 
-- Phosphorous (P) and Potassium (K) also exhibit significant variability, with means of around 54.5 and 48.3, respectively. 
-- The pH values range from 3.5 to 9.0, with a mean of approximately 6.3, suggesting that most soils in the dataset are slightly acidic to neutral. 
+This dataset contains 2200 rows and 5 columns. The features `N`, `P`,
+`K`, and `pH` are numerical variables representing soil nutrients
+levels, while `crop` is a categorical variable indicating the crop type.
+The `crop` variable has even frequency distribution of 100 for all the
+22 unique crop type, indicating a diverse range of crops in the dataset.
 
-The presence of minimum values of 0 for N, P, and K indicates that some fields may lack these essential nutrients, which could impact crop growth. Overall, the dataset appears to be well-distributed across the different soil parameters, providing a solid foundation for building predictive models.
+The summary statistics provide insights into the central tendency and
+variability of each soil parameter. From the descriptive statistics
+table, the distribution of the soil parameters shows their ranges and
+variability. For instance,
 
-### Data Cleaning
-Data cleaning steps are performed to handle any missing and duplicates values.
+-   Nitrogen (N) content ranges from 0 to 140, with a mean of
+    approximately 53.5, indicating a wide variation in nitrogen levels
+    across different fields.
+-   Phosphorous (P) and Potassium (K) also exhibit significant
+    variability, with means of around 54.5 and 48.3, respectively.
+-   The pH values range from 3.5 to 9.0, with a mean of approximately
+    6.3, suggesting that most soils in the dataset are slightly acidic
+    to neutral.
 
-``` {r data cleaning}
+The presence of minimum values of 0 for N, P, and K indicates that some
+fields may lack these essential nutrients, which could impact crop
+growth. Overall, the dataset appears to be well-distributed across the
+different soil parameters, providing a solid foundation for building
+predictive models.
+
+### Data Analysis and Cleaning
+
+Data analysis and cleaning steps are performed to handle any missing and
+duplicates values.
+
+```{r data cleaning}
 
 # Check for missing values 
 missing_values <- colSums(is.na(soil_data))
-missing_values
+kable(missing_values, caption = "Missing values in the Dataset") %>%
+  kable_styling(full_width = F, position = "left")
 
 # Check for duplicate values
 duplicate_values <- sum(duplicated(soil_data))
-duplicate_values
+kable(duplicate_values, caption = "Duplicated values in the Dataset") %>%
+  kable_styling(full_width = F, position = "left")
 
 ```
-The dataset does not contain any missing values or duplicate values, indicating that the data is complete with no redundancies. Although the summary statistics table shows some features with a minimum value of 0, which indicates the absence of that parameter in the soil sample, these values are valid and do not require any imputations or corrections. It is possible that there might be outliers in the dataset that could impact the model performance and might require further investigation. 
+
+The dataset does not contain any missing values or duplicate values,
+indicating that the data is complete with no redundancies. Although the
+summary statistics table shows some features with a minimum value of 0,
+which indicates the absence of that parameter in the soil sample, these
+values are valid and do not require any imputations or corrections. It
+is possible that there might be outliers in the dataset that could
+impact the model performance and might require further investigation.
 
 ### Data Visualization
-Data visualization is performed to understand the distribution of each soil parameters and the relationship between the features. The visualizations include histograms, box plots, and correlation matrices.
+
+Data visualization is performed to understand the distribution of each
+soil parameters and the relationship between the features. The
+visualizations include histograms, box plots, and correlation matrices.
 
 ```{r data vis}
 
@@ -324,15 +423,33 @@ corrplot(cor_matrix, method = "circle", type = "upper",
 
 ```
 
-The results of the visualization shows that the soil parameters exhibit varying distributions, except for the `pH` values, which seem to be normally distributed. The other parameters, 
-- Nitrogen (N), Phosphorous (P), and Potassium (K) show right-skewed distributions, indicating that most fields have lower levels of these nutrients, with a few fields having significantly higher levels. 
-- The presence of outliers is evident in the box plots, particularly for Nitrogen (N) and Potassium (K), which could potentially impact the performance of machine learning models. These outliers may represent field with unusual soil conditions or measurements  
-- The correlation matrix reveals that there are no strong correlations between the soil parameters, suggesting that each feature provides unique information about the soil conditions. Exception is that Phosphorous (P) and Potassium (K) shows a moderate correlation of 0.5, indicating that fields with higher levels of Phosphorous tend to have higher levels of Potassium as well. This insight could be useful for feature selection and model building. 
+The results of the visualization shows that the soil parameters exhibit
+varying distributions, except for the `pH` values, which seem to be
+normally distributed. The other parameters,
+
+-   Nitrogen (`N`), Phosphorous (`P`), and Potassium (`K`) show
+    right-skewed distributions, indicating that most fields have lower
+    levels of these nutrients, with a few fields having significantly
+    higher levels.
+-   The presence of outliers is evident in the box plots, particularly
+    for Nitrogen (`N`) and Potassium (`K`), which could potentially
+    impact the performance of machine learning models. These outliers
+    may represent field with unusual soil conditions or measurements
+-   The correlation matrix reveals that there are no strong correlations
+    between the soil parameters, suggesting that each feature provides
+    unique information about the soil conditions. Exception is that
+    Phosphorous (`P`) and Potassium (`K`) shows a moderate correlation
+    of 0.5, indicating that fields with higher levels of Phosphorous
+    tend to have higher levels of Potassium as well. This insight could
+    be useful for feature selection and model building.
 
 ### Further investigation of the outlier values
-The presence of outliers in the soil parameters is further investigated to understand their impact on the dataset and the potential implications for model performance. 
 
-``` {r outlier investigation}
+The presence of outliers in the soil parameters is further investigated
+to understand their impact on the dataset and the potential implications
+for model performance.
+
+```{r outlier, message = FALSE, warning = FALSE}
 
 # Identify outliers using IQR method
 outlier_summary <- function (x) {
@@ -369,12 +486,21 @@ kable(outlier_table, caption = "Outlier Summary for Soil Parameters") %>%
 
 ```
 
-The outlier analysis reveals that each soil parameter has a varying number of outliers.
-- Nitrogen (N) which does not have any outliers. 
-- Both Phosphorous (P) and Potassium (K) have a significant number of upper bound outliers, with 138 and 200 outliers respectively.
-- The pH parameter has a smaller number of outliers, with 18 lower bound and 39 upper bound outliers, suggesting that extreme pH values are less common but still present in the dataset. 
+The outlier analysis reveals that each soil parameter has a varying
+number of outliers.
 
-Furthermore, the outliers are further investigated by visualizing their distribution across different crop types to understand if certain crops are more associated with extreme soil conditions. This can provide insights into whether specific crops tend to thrive in fields with unusual soil measurements. 
+-   Nitrogen (N) which does not have any outliers.
+-   Both Phosphorous (P) and Potassium (K) have a significant number of
+    upper bound outliers, with 138 and 200 outliers respectively.
+-   The pH parameter has a smaller number of outliers, with 18 lower
+    bound and 39 upper bound outliers, suggesting that extreme pH values
+    are less common but still present in the dataset.
+
+Furthermore, the outliers are further investigated by visualizing their
+distribution across different crop types to understand if certain crops
+are more associated with extreme soil conditions. This can provide
+insights into whether specific crops tend to thrive in fields with
+unusual soil measurements.
 
 ```{r outlier by crop type}
 
@@ -411,35 +537,98 @@ soil_data %>%
   theme(axis.text.x = element_text(angle = 90, hjust = 0.5, size = 7))
 
 ```
+
 The box plots of soil parameters by crop type show that,
 
-- The outliers present are mostly upper bound outliers for Phosphorous (P), and Potassium (K), while pH has both lower and upper bound outliers and evenly distributed across the crop type. Nitrogen (N) does not exhibit any outliers.
-- The upper bound outliers of Phosphorous (P), and Potassium (K) are being concentrated in specific crops such as grapes and apple. 
-This indicates that extreme soil conditions can occur in fields growing different types of crops and the soil parameters can vary significantly even within the same crop type. 
+-   The outliers present are mostly upper bound outliers for Phosphorous
+    (`P`), and Potassium (`K`), while pH has both lower and upper bound
+    outliers and evenly distributed across the crop type. Nitrogen (`N`)
+    does not exhibit any outliers.
+-   The upper bound outliers of Phosphorous (`P`), and Potassium (`K`)
+    are being concentrated in specific crops such as grapes and apple.
+    This indicates that extreme soil conditions can occur in fields
+    growing different types of crops and the soil parameters can vary
+    significantly even within the same crop type.
 
 ### EDA Outcomes and Insights
+
 The exploratory data analysis reveals that,
 
-- There are three soil parameters variables that are numerical and one target variable `crop` that is categorical and has even frequency distribution of 100 for all the 22 unique crop type, indicating a diverse range of crops in the dataset.
-- There are no missing and duplicate values in the dataset, indicating that the credibility of the data is good and does not require any imputations or corrections.
-- The soil parameters exhibit varying distributions, with Nitrogen (N), Phosphorous (P), and Potassium (K) showing right-skewed distributions, while pH appears to be normally distributed. 
-- The correlation analysis indicates that there is a medium  correlations between the soil parameters Phosphorous (P) and Potassium (K), suggesting that field with higher levels of P and K tend to have higher levels of both nutrients.
-- The outliers are mostly upper bound, particularly in Phosphorous (P) and Potassium (K), suggesting that some fields have unusual soil conditions that are particular to specific crop type - grapes and apple. This indicates that the outliers should be retained in the dataset for model training, as they may provide valuable information about the variability in soil conditions across different fields and crops.
+-   There are three soil parameters variables that are numerical and one
+    target variable `crop` that is categorical and has even frequency
+    distribution of 100 for all the 22 unique crop type, indicating a
+    diverse range of crops in the dataset.
+-   There are no missing and duplicate values in the dataset, indicating
+    that the credibility of the data is good and does not require any
+    imputations or corrections.
+-   The soil parameters exhibit varying distributions, with Nitrogen
+    (`N`), Phosphorous (`P`), and Potassium (`K`) showing right-skewed
+    distributions, while pH appears to be normally distributed.
+-   The correlation analysis indicates that there is a medium
+    correlations between the soil parameters Phosphorous (`P`) and
+    Potassium (`K`), suggesting that field with higher levels of `P` and
+    `K` tend to have higher levels of both nutrients.
+-   The outliers are mostly upper bound, particularly in Phosphorous
+    (`P`) and Potassium (`K`), suggesting that some fields have unusual
+    soil conditions that are particular to specific crop type - grapes
+    and apple. This indicates that the outliers should be retained in
+    the dataset for model training, as they may provide valuable
+    information about the variability in soil conditions across
+    different fields and crops.
+
+***Note: From this point onward, the project will be presented through
+the completion of individual focus points of the project. In each
+subsequent chapter, the author will specify the focus point being
+addressed and provide the corresponding results, allowing readers to
+follow the progress and gain a clear overview of the remaining
+documentation.***
+
+***Primary Focus of this following documentation -** Identifying the
+single most influential soil parameter (N, P, K, pH) independently with
+the crop type.*
 
 # Machine Learning Models
-The EDA analysis suggests that farmers growing different crops may encounter diverse soil conditions. The outliers are likely to represent field with unusual soil conditions or measurements, and their presence should be carefully considered when building predictive models to ensure robust performance across different crop types. Therefore, picking a model that is robust to outliers will be important for this project.
 
-The model development process involves selecting appropriate machine learning algorithms, training the models on the preprocessed data, and tuning hyperparameters for optimal performance. The models are evaluated using metrics such as accuracy, precision, recall, and F1-score to assess their effectiveness in predicting crop types.
+The EDA analysis suggests that farmers growing different crops may
+encounter diverse soil conditions. The outliers are likely to represent
+field with unusual soil conditions or measurements, and their presence
+should be carefully considered when building predictive models to ensure
+robust performance across different crop types. Therefore, picking a
+model that is robust to outliers will be important for this project.
 
-In the initial phase, baseline models are built using all the features to establish a benchmark for performance. Subsequently, feature importance analysis is conducted to identify the single most influential soil feature that drives the predictions. This feature is then used to build simplified models, which are compared against the baseline models to evaluate their performance.
+The model development process involves selecting appropriate machine
+learning algorithms, training the models on the preprocessed data, and
+tuning hyperparameters for optimal performance. The models are evaluated
+using metrics such as accuracy, precision, recall, and F1-score to
+assess their effectiveness in predicting crop types.
+
+In the initial phase, baseline models are built using all the features
+to establish a benchmark for performance. Subsequently, feature
+importance analysis is conducted to identify the single most influential
+soil feature that drives the predictions. This feature is then used to
+build further models, which are compared against the baseline models to
+evaluate their performance.
 
 **Model Selection**\
-Given the multi-class classification nature of the problem and aim is on evaluating the predictive performance of individual soil parameters (N, P, K, pH) in determining the crop type and identifying the single most predict soil parameter, Logistic Regression model is run on target variable with each soil parameters (N, P, K, pH). 
+Given the multi-class classification nature of the problem and aim is on
+evaluating the predictive performance of individual soil parameters (N,
+P, K, pH) in determining the crop type and identifying the single most
+predict soil parameter, Logistic Regression model is run on target
+variable with each soil parameters (N, P, K, pH).
 
-In this dataset, the target variable `crop` has 22 unique classes with equal distribution, indicating a multi-class classification problem. The models - `Logistic Regression` will be trained to predict the crop type based on each soil parameters (N, P, K, pH). Each model are evaluated based on the model metric and identify the best soil parameter for predicting the optimal crop type.
+In this dataset, the target variable `crop` has 22 unique classes with
+equal distribution, indicating a multi-class classification problem. The
+`Multinomial Logistic Regression` model will be trained to predict the
+crop type based on indidual soil parameters (N, P, K, pH). Each model
+are evaluated based on the model metric and identify the best soil
+parameter for predicting the optimal crop type.
 
 **Data Split and Model Training**\
-The dataset is split into training and testing sets to evaluate model performance on unseen data. A common split ratio is 70% for training and 30% for testing. The models are trained using the training set, and hyperparameter tuning is performed using grid search or random search methods to optimize model performance.
+The dataset is split into training and testing sets to evaluate model
+performance on unseen data. A common split ratio is 70% for training and
+30% for testing. The models are trained using the training set, and
+hyperparameter tuning is performed using grid search or random search
+methods to optimize model performance.
 
 ```{r data split}
 
@@ -447,7 +636,7 @@ The dataset is split into training and testing sets to evaluate model performanc
 set.seed(123)           
 
 # Split into training and test datasets
-train_index <- sample(seq_len(nrow(soil_data)), size = 0.7 * nrow(soil_data))
+train_index <- createDataPartition(soil_data$crop, p = 0.7, list = FALSE)
 train_data <- soil_data[train_index, ]
 test_data <- soil_data[-train_index, ]
 
@@ -460,14 +649,23 @@ table(train_data$crop)
 table(test_data$crop)
 
 ```
-The dataset is split into training (70%) and testing (30%) sets, ensuring that the distribution of the target variable `crop` is maintained in both sets. This stratified splits helps in building robust models that can generalize well to unseen data. Now the split data is use for our model predictions. 
+
+The dataset is split into training (70%) and testing (30%) sets,
+ensuring that the distribution of the target variable `crop` is
+maintained in both sets. This stratified splits helps in building robust
+models that can generalize well to unseen data. Now the split data is
+use for our model predictions.
 
 **Model Metric and Evaluation**\
-Selected models are evaluated using accuracy, precision, recall, and F1-score to assess their performance in predicting crop types using the soil parameters. Confusion matrices are also generated to visualize the model's classification performance across different crop classes. In this session, we define functions for calculating model evaluation metrics and visualizing variable importance of the model. 
+Predicted Models are evaluated using model metrics such as accuracy,
+precision, recall, and F1-score to assess their performance in
+predicting crop types using the soil parameters. Confusion matrices are
+also generated to visualize the model's classification performance
+across different crop classes. In this session, we define functions for
+calculating model evaluation metrics and visualizing variable importance
+of the model.
 
-Although we calculate all the metric, we evaluate the model using the f1-score in the end, as f1 score has more weight in the end.
-
-``` {r model eval func}
+```{r model eval func, message = FALSE, warning = FALSE}
 
 # Funciton to calculate metrics
 model_metrics <- function(true, predicted) {
@@ -503,13 +701,32 @@ model_metrics <- function(true, predicted) {
 
 ```
 
+# Machine Learning Model {#machine-learning-model}
 
-
-# Machine Learning Model 
-The machine learning models are built using the training dataset, and their performance is evaluated on the testing dataset. The models are trained using the soil parameters (N, P, K, pH) as features to predict the crop type. 
+The machine learning models are built using the training dataset, and
+their performance is evaluated on the testing dataset. The models are
+trained using the soil parameters (N, P, K, pH) as features to predict
+the crop type.
 
 ## Logistic Regression
-Multinomial logistic regression model is built using the function `multinom()` from the `nnet` package and looped with every soil feature/parameter to evaluate the performance using the model metrics. 
+
+Multinomial logistic regression model is built and looped with every
+soil feature/parameter to evaluate the performance using the model
+metrics. To evaluate the predictive power of individual soil parameters,
+a feature-wise modeling approach was applied. In this step, separate
+multinomial logistic regression models were trained using each soil
+feature (N, P, K, and pH) independently to predict the target variable
+crop. For each model:
+
+-   Predictions were generated on the test dataset.
+-   Performance metrics were calculated using a custom evaluation
+    function (model_metrics).
+-   The results were stored in a summary dataframe, with each row
+    representing the performance of one soil parameter.
+
+Finally, the results were displayed in a formatted table, enabling a
+direct comparison of soil parameter effectiveness in predicting crop
+type.
 
 ```{r logistic regression, message = FALSE, warning = FALSE}
 
@@ -539,7 +756,27 @@ for (feature in features) {
 
 ```
 
-#Result
+# Result
+
+After evaluating the performance of individual soil parameters, the next
+step was to identify the single most predictive feature for crop
+classification. This was determined by selecting the parameter with the
+highest F1-score, as the F1-score balances both precision and recall,
+providing a robust measure of classification performance.
+
+The process involved:
+
+-   Extracting the row corresponding to the maximum F1-score from the
+    performance summary.
+-   Creating a structured dictionary (best_predictive_feature) and a
+    dataframe (best_predictive_feature_df) to store the name of the
+    best-performing feature along with its score.
+-   Displaying the results in a formatted table for clarity and
+    reporting purposes.
+
+This step highlights the soil parameter that contributes most
+effectively to predicting crop type, offering actionable insights for
+agricultural decision-making.
 
 ```{r results}
 
@@ -565,13 +802,35 @@ kable(best_predictive_feature_df, caption = "Best feature for predicting crop ty
 
 ```
 
+The feature-wise model evaluation revealed that **Potassium (`K`)** is
+the best-performing soil parameter for predicting crop type, achieving
+an F1-score of **0.24**. While this score indicates that no single
+feature alone can strongly predict crop suitability, it does highlight
+that Potassium has the greatest individual influence among the soil
+parameters tested. This finding suggests that monitoring and managing
+Potassium levels in soil could play a critical role in guiding crop
+selection and improving agricultural planning.
+
 # Conclusion, Recommendations & Next Steps
 
+**Conclusions:** The results confirm that single-parameter models have
+limited predictive power due to the complexity of crop–soil
+interactions. However, identifying Potassium as the most influential
+soil parameter provides valuable direction for further model
+development.
 
+**Recommendations:** Farmers and agricultural advisors should prioritize
+the inclusion of Potassium data when making crop selection decisions,
+but it is important to consider it in combination with other soil
+parameters for better accuracy. Future modeling should integrate
+multiple features to capture the synergistic effects between Nitrogen,
+Phosphorous, Potassium, and pH.
 
-
-
-
-
-
- 
+**Next Steps in the Sowing Seeds Project:** The next stage of the
+project will focus on developing **multi-feature machine learning
+models** that use all soil parameters together. This approach aims to
+significantly improve predictive accuracy and provide more reliable
+recommendations for crop planning. Additionally, advanced model
+evaluation techniques and feature importance analysis will be carried
+out to build a robust foundation for the broader *Sowing Seeds*
+initiative.

@@ -1,6 +1,6 @@
 ---
 title: "Sowing Success: How Machine Learning Helps Farmers Select the Best Crops"
-subtitle: "Building multi-class classification models to predict the Crop Type and identify the single most importance feature for predictive performance"
+subtitle: "Building multi-class classification models to predict the crop type and identify the single most importance soil parameters for predictive performance"
 dataset_by: "Dataset provided by Datacamp"
 author: "Aravindh Venkatraman"
 date: "21 September 2025"
@@ -18,15 +18,6 @@ editor_options:
     wrap: 72
 ---
 
-Identify the single feature that has the strongest predictive
-performance for classifying crop types.
-
-Find the feature in the dataset that produces the best score for
-predicting "crop". From this information, create a variable called
-best_predictive_feature, which: Should be a dictionary containing the
-best predictive feature name as a key and the evaluation score (for the
-metric you chose) as the value.
-
 # Table of Contents {.unnumbered}
 
 [Statements](#statements)\
@@ -42,7 +33,17 @@ metric you chose) as the value.
 6.  [Results & Discussion](#results-&-discussions)
 7.  [Conclusion, Recommendations & Next Steps](#conclusion)
 
-# Statements {#statements .unnumbered}
+***Note: The Sowing Seeds project is part of a broader initiative that
+involves running extensive machine learning models. As the author is
+still developing and refining these models, the project is being
+published in stages. The top sections of this document are written with
+reference to the overarching goals of the full project. The anticipated
+results, conclusions, and recommendations section (inclusive of the
+executive summary) reflects the stage-wise progress made so far. A
+comprehensive final version will be released upon completion of all
+stages.***
+
+# Statements {.unnumbered}
 
 **Acknowledgement**\
 I sincerely thank my parents and family for their unwavering support and
@@ -81,15 +82,16 @@ computational environmental management research.
 Accurately predicting crop types based on soil parameters is essential
 for optimizing agricultural planning and improving crop yield.
 Traditional methods often rely on experience rather than data-driven
-insights. This project focuses on identifying which soil features most
-strongly influence crop selection.
+insights. This project focuses on identifying which soil
+parameters/features most strongly influence crop selection.
 
 **Project Aim and Focus**\
 The project leverages machine learning techniques to evaluate predictive
 performance of individual soil parameters (N, P, K, pH) in determining
-crop type and identify the single most predictive feature. The focus is
-on building interpretable machine learning models for multiclass
-classification and extracting actionable insights from soil data.
+crop type and identify the single most influential soils
+parameter/feature. The focus is on building machine learning models for
+multiclass classification and extracting actionable insights from soil
+data.
 
 **Raw data used**\
 The project uses a dataset (`soil_measures.csv`) which includes the
@@ -120,55 +122,153 @@ This project demonstrates how data-driven approaches can provide
 actionable insights to farmers, enabling smarter crop selection and
 promoting sustainable agricultural practices.
 
-**Results**\
+**Results**
 
-**Key recommendations**\
+**Key recommendations**
 
 # Introduction {#introduction}
 
-Every growing season, farmers have the critical decision making task of selecting the most suitable crop for their fields. The key determinants of the crop selection is the soil health, which can be quantified by measuring essential soil nutrients level. Each crop has an optimal range of soil parameters that ensures maximum yields and productivity, thereby guaranteeing the economic returns while preserving the soil health.
+Agriculture is the backbone of food security, yet crop planning
+decisions are often based on intuition or traditional practices rather
+than scientific evidence. Every growing season, farmers have the
+critical decision making task of selecting the most suitable crop for
+their fields without a clear understanding of how soil chemistry affects
+crop performance, leading to mismatches between crop requirements and
+soil properties. Such mismatches can result in reduced yields,
+inefficient use of resources, and unsustainable farming practices.
 
-The choice of crop directly influences their economic returns, soil health, and environmental sustainability. Given the variability in soil conditions and the high cost and time associated with comprehensive field testing, farmers often face challenges in making informed decision about crop selection based on the soil parameters and require guidance on which crop are best suited for their fields based on limited soil data.
+Accurately predicting crop types from soil parameters — such as Nitrogen
+(N), Phosphorous (P), Potassium (K), and pH — offers a more systematic
+and reliable method of aligning crop choice with soil conditions. By
+leveraging machine learning approaches, we can move from
+experience-driven decision-making to data-driven agricultural planning,
+enabling farmers to maximize yield, optimize fertilizer use, and
+contribute to sustainable land management.
 
 # Aim and Methodology of this Project {#aim-and-methodology-of-this-project}
 
 **Aim and Focus**\
-The aim of this project is to support farmers by leveraging machine learning techniques to predict the single best soil parameter for predicting the crop type that would thrive best in the given soil conditions. *The primary focus is on identifying the single best soil parameter that has the strongest predictive performance for classifying crop types.* By understanding which soil parameter is most influential in predicting the optimal crop, farmers can prioritize monitoring that parameter, reduce unnecessary soil tests, and make more informed decisions.
+The primary objective of this project is to determine which soil
+parameter most strongly influences crop type selection. To achieve this,
+the project employs multi-class classification techniques, where the
+target variable - crop type represents different agricultural products.
+
+The focus areas are:
+
+-   Identifying the single most influential soil parameter (N, P, K, pH)
+    independently with the crop type.
+-   Comparing model performance when using individual features versus
+    combined features.
+-   Extracting actionable insights that highlight the importance of
+    specific soil nutrients in crop cultivation.
+-   Demonstrating the role of machine learning in advancing precision
+    agriculture and sustainable farming practices.
+
+This dual focus on technical model development and practical
+agricultural implications ensures that the outcomes are relevant both
+academically and in real-world agricultural systems.
 
 **Methodology**\
-The project applies multi-class classification machine learning models to predict crop suitability from soil parameters. Key steps include:
+The project applies multi-class classification machine learning models
+to predict crop suitability from soil parameters. Key steps include:
 
-**- Data Exploration and Preprocessing** Understanding the feature
-distribution in the dataset, handling missing values, and preparing the data for modelling.
+-   **Data Exploration and Preprocessing** - Understanding the feature
+    distribution in the dataset, handling missing values, and preparing
+    the data for modelling. - Conducted descriptive statistics and
+    visualization of soil parameters. - Identified outliers in N, P, K,
+    and pH, simulating real-world soil variability. - Encoded the
+    categorical target variable (crop) for compatibility with machine
+    learning algorithms.
 
-**- Feature Analysis and Selection** Analyzing the importance and
-contribution of individual soil parameters to crop selection and the crop type distribution in the dataset.
+-   **Feature Analysis and Selection** - Analyzing the importance and
+    contribution of individual soil parameters to crop selection. -
+    Analyzed the distribution and variance of each soil parameter. -
+    Investigated correlations between features and crop classes. -
+    Selected each feature individually to assess independent predictive
+    power.
 
-**- Model Selection, Development and Training** Choosing appropriate machine learning algorithms, training, and tuning hyperparameters for optimal performance of the machine learning models is required.
+-   **Model Selection, Development and Training** - Implemented machine
+    learning models suitable for multi-class classification, including:
 
-**- Model Evaluation and Training** Assessing model performance using metrics such as Accuracy, Precision, Recall, and F1-score to evaluate the effectiveness of the models in predicting crop types.
+    -   Logistic Regression (multinomial setting)
 
-**- Feature Importance** Identifying the single most influential soil parameter that drives the predictions and contributes significantly for determining crop suitability, providing actionable insights for farmers.
+    -   Decision Trees
 
-**Results**
+    -   Random Forest Classifiers
 
-The outcome of this study demonstrates how data-driven approaches can empower farmers to make informed decisions about crop selection based on soil measurements while optimizing resource use and maintaining soil sustainability.
+    -   Support Vector Machines (SVM)
+
+    -   Trained separate models for each soil feature (N, P, K, pH).
+
+    -   Built combined-feature models to evaluate improvements over
+        single-feature models.
+
+-   **Model Evaluation and Training** - Assessed performance using
+    metrics appropriate for multi-class classification:
+
+    -   Accuracy
+
+    -   Precision, Recall, F1-score (per class and macro-averaged)
+
+    -   Confusion Matrix for misclassification analysis
+
+    -   Compared results across features and models to identify the most
+        influential parameter.
+
+-   **Feature Importance Extraction** - For ensemble models (Random
+    Forest), calculated feature importance scores. - Cross-validated
+    findings with independent feature-level predictive results.
+
+The outcome of this study demonstrates how data-driven approaches can
+empower farmers to make informed decisions about crop selection based on
+soil measurements while optimizing resource use and maintaining soil
+sustainability.
 
 # Exploratory Data Analysis - EDA {#exploratory-data-analysis-EDA}
 
 The first step of the project involves exploring the feature
-distribution in the dataset `soil_measure.csv` (downloaded from the Datacamp website and referenced on Kaggle website
+distribution in the dataset `soil_measure.csv` (downloaded from the
+Datacamp website and referenced on Kaggle website
 [here](https://www.kaggle.com/datasets/mohamedmostafa259/soil-measures)).
 
-This includes, 
-- examining the range, central tendency, and variability of each soil parameter. 
-- identifying and handling missing or duplicate values to ensure data quality 
-- preparing the dataset which includes feature scaling, encoding, and any necessary transformation for facilitating accurate predictive modelling.
+**Dataset Description**
+
+The analysis uses the dataset soil_measures.csv, which contains soil
+chemical properties and corresponding recommended crops. Each row in the
+dataset represents an agricultural field sample, described by the
+following variables:
+
+-   **Nitrogen (`N`):** A key nutrient promoting leafy growth and
+    chlorophyll production.
+
+-   **Phosphorous (`P`):** Vital for root development, seed formation,
+    and energy transfer.
+
+-   **Potassium (`K`):** Supports water regulation, disease resistance,
+    and protein synthesis.
+
+-   **Soil acidity/alkalinity (`pH`):** Governs nutrient availability
+    and microbial activity.
+
+-   **Crop Type (`crop`) :** A categorical field denoting the crop
+    recommended for that soil condition.
+
+This dataset provides a foundation for examining how soil chemistry
+correlates with agricultural outcomes and for building models that
+predict suitable crops based on soil characteristics.
+
+This includes, - examining the range, central tendency, and variability
+of each soil parameter. - identifying and handling missing or duplicate
+values to ensure data quality - preparing the dataset which includes
+feature scaling, encoding, and any necessary transformation for
+facilitating accurate predictive modelling.
 
 ## Load required libraries
 
-First, loading the libraries and packages in R that are needed for
-predicting `Sowing Success` project. The selected libraries provide functions for handling data, building and performing machine learning tasks, and visualizing results.
+First, loading the libraries and packages in Python that are needed for
+the success of the `Sowing Success` project. The selected libraries
+provide functions for handling data, building and performing machine
+learning tasks, and visualizing results.
 
 ```{r setup, include=FALSE}
 
@@ -195,8 +295,9 @@ import pandas as pd
 
 # Visualization packages
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import seaborn as sns
-from IPython.display import HTML
+from IPython.core.display import HTML
 from IPython.display import display, Markdown
 
 # Modelling packages
@@ -213,7 +314,8 @@ f1_score, confusion_matrix, ConfusionMatrixDisplay, classification_report
 
 ### Data Loading
 
-Loading the dataset `soil_measures.csv` for exploring the dataset and performing EDA.
+Loading the dataset `soil_measures.csv` for exploring the dataset and
+performing EDA.
 
 ```{python data load}
 
@@ -221,22 +323,29 @@ Loading the dataset `soil_measures.csv` for exploring the dataset and performing
 pd.set_option('display.max_columns', None)
 pd.set_option('display.width', None)
 
-path = r"D:/Study/Machine Learning/Projects/Completed projects for GitHub/Precision-Modelling-in-Agriculture/Data/soil_measures.csv"
+path = r"D:\Study\Machine Learning\Projects\Completed projects for GitHub\Sowing-Success-How-Machine-Learning-Helps-Farmers-Select-the-Best-Crops\Data\soil_measures.csv"
 
 # Load the CSV file 
 soil_data = pd.read_csv(path)
 
-soil_data.head().style.set_table_attributes("class='table table-sm'")
+soil = soil_data.head().to_html(index = True, classes = "table table-sm table-striped table-hover")
 
-print(soil_data.head())
+# Add CSS to center column headers
+soil_table = soil.replace('<th>', '<th style="text-align:center">')
+HTML(soil_table)
 
 ```
 
-This dataset contains soil measurement parameters such as Nitrogen (N), Phosphorous (P), Potassium (K), and pH and the corresponding recommended crop type for each field. Each row in this dataset represents a unique field with soil measurements parameters and the corresponding recommended crop in a particular field.
+This dataset contains soil measurement parameters such as Nitrogen (N),
+Phosphorous (P), Potassium (K), and pH and the corresponding recommended
+crop type for each field. Each row in this dataset represents a unique
+field with soil measurements parameters and the corresponding
+recommended crop in a particular field.
 
 ### Data Exploration
 
-The structure and summary statistics of the dataset are examined to understand the data types, ranges, and distributions of each feature.
+The structure and summary statistics of the dataset are examined to
+understand the data types, ranges, and distributions of each feature.
 
 ```{python data exploration, message = FALSE, warning = FALSE}
 
@@ -245,55 +354,90 @@ soil_data = soil_data.rename(columns = {"ph" : "pH"})
 
 # Check the structure and no.of unique crop type of the dataset
 soil_data.info()
-soil_data['crop'].unique().style.set_table_attributes("class='table table-sm'")
+soil_data['crop'].unique()
 
 # Distribution and descriptive statistics of the Crop Type in the Dataset
-soil_data['crop'].value_counts().style.set_table_attributes("class='table table-sm'")
+soil_data['crop'].value_counts()
 
-soil_data.describe().style.set_table_attributes("class='table table-sm'")
+soil_summary = soil_data.describe().to_html(index = True, classes = "table table-sm table-striped table-hover")
+
+# Add CSS to center column headers
+soil_summary_table = soil_summary.replace('<th>', '<th style="text-align:center">')
+HTML(soil_summary_table)
 
 ```
 
-This dataset contains 2200 rows and 5 columns. The features `N`, `P`, `K`, and `pH` are numerical variables representing soil nutrients levels, while `crop` is a categorical variable indicating the crop type. The `crop` variable has even frequency distribution of 100 for all the 22 unique crop type, indicating a diverse range of crops in the dataset.
+This dataset contains 2200 rows and 5 columns. The features `N`, `P`,
+`K`, and `pH` are numerical variables representing soil nutrients
+levels, while `crop` is a categorical variable indicating the crop type.
+The `crop` variable has even frequency distribution of 100 for all the
+22 unique crop type, indicating a diverse range of crops in the dataset.
 
-The summary statistics provide insights into the central tendency and variability of each soil parameter. From the descriptive statistics table, the distribution of the soil parameters shows their ranges and variability. For instance, - Nitrogen (N) content ranges from 0 to 140, with a mean of approximately 53.5, indicating a wide variation in nitrogen levels across different fields. - Phosphorous (`P`) and Potassium (`K`) also exhibit significant variability, with means of around 54.5 and 48.3, respectively. - The pH values range from 3.5 to 9.0, with a mean
-of approximately 6.3, suggesting that most soils in the dataset are slightly acidic to neutral.
+The summary statistics provide insights into the central tendency and
+variability of each soil parameter. From the descriptive statistics
+table, the distribution of the soil parameters shows their ranges and
+variability. For instance,
 
-The presence of minimum values of 0 for N, P, and K indicates that some fields may lack these essential nutrients, which could impact crop growth. Overall, the dataset appears to be well-distributed across the different soil parameters, providing a solid foundation for building predictive models.
+-   Nitrogen (N) content ranges from 0 to 140, with a mean of
+    approximately 53.5, indicating a wide variation in nitrogen levels
+    across different fields.
+-   Phosphorous (P) and Potassium (K) also exhibit significant
+    variability, with means of around 54.5 and 48.3, respectively.
+-   The pH values range from 3.5 to 9.0, with a mean of approximately
+    6.3, suggesting that most soils in the dataset are slightly acidic
+    to neutral.
 
-### Data Cleaning
+The presence of minimum values of 0 for N, P, and K indicates that some
+fields may lack these essential nutrients, which could impact crop
+growth. Overall, the dataset appears to be well-distributed across the
+different soil parameters, providing a solid foundation for building
+predictive models.
 
-Data cleaning steps are performed to handle any missing and duplicates values.
+### Data Analysis and Cleaning
+
+Data analysis and cleaning steps are performed to handle any missing and
+duplicates values.
 
 ```{python data cleaning}
 
 # Check for missing values 
-soil_data.isnull().sum().reset_index().style.set_table_attributes("class='table table-sm'")
+missing_values = soil_data.isnull().sum().reset_index()
+HTML(missing_values.to_html(index = False, classes="table table-sm table-striped table-hover"))
 
 # Check for duplicate values
-soil_data.duplicated().sum()
-soil_data[soil_data.duplicated()].head().style.set_table_attributes("class='table table-sm'")
+duplicate_values = soil_data[soil_data.duplicated()].head()
+HTML(duplicate_values.to_html(index = False, classes="table table-sm table-striped table-hover"))
 
 ```
 
-The dataset does not contain any missing values or duplicate values, indicating that the data is complete with no redundancies. Although the summary statistics table shows some features with a minimum value of 0, which indicates the absence of that parameter in the soil sample, these values are valid and do not require any imputations or corrections. It is possible that there might be outliers in the dataset that could impact the model performance and might require further investigation.
+The dataset does not contain any missing values or duplicate values,
+indicating that the data is complete with no redundancies. Although the
+summary statistics table shows some features with a minimum value of 0,
+which indicates the absence of that parameter in the soil sample, these
+values are valid and do not require any imputations or corrections. It
+is possible that there might be outliers in the dataset that could
+impact the model performance and might require further investigation.
 
 ### Data Visualization
 
-Data visualization is performed to understand the distribution of each soil parameters and the relationship between the features. The visualizations include histograms, box plots, and correlation matrices.
+Data visualization is performed to understand the distribution of each
+soil parameters and the relationship between the features. The
+visualizations include histograms, box plots, and correlation matrices.
 
 ```{python data vis}
 
 # Melt the dataframe to long format
-soil_long = soil_data.melt(id_vars = 'crop', 
-                              var_name = 'parameter', 
-                              value_name = 'value')
+soil_long = soil_data.melt(
+  id_vars = 'crop',
+  var_name = 'parameter',
+  value_name = 'value'
+  )
 
 # List of parameters (4 in this example)
 parameters = soil_long['parameter'].unique()
 
 # Create a 2x2 subplot grid
-fig, axes = plt.subplots(2, 2, figsize = (10,8), 
+fig, axes = plt.subplots(2, 2, figsize = (12,10), 
   sharex = False, sharey = False)
 axes = axes.flatten()
 
@@ -302,76 +446,86 @@ for ax, param in zip(axes, parameters):
     df_param = soil_long[soil_long['parameter'] == param]
     sns.histplot(df_param['value'], bins = 20, color = "steelblue", ax=ax, alpha = 0.7)
     # Labels and title
-    ax.set_title(f"Histogram of {param}", fontsize = 6)
-    ax.set_xlabel("Value", fontsize = 5, labelpad = 1)
-    ax.set_ylabel("Density", fontsize = 5, labelpad = 1)
-    ax.tick_params(axis = 'x', labelsize = 5, pad = 1)
-    ax.tick_params(axis = 'y', labelsize = 5, pad = 1)
+    ax.set_title(f"Histogram of {param}", fontsize = 12)
+    ax.set_xlabel("Value", fontsize = 12, labelpad = 2)
+    ax.set_ylabel("Count", fontsize = 12, labelpad = 2)
+    ax.tick_params(axis = 'x', labelsize = 12, pad = 2)
+    ax.tick_params(axis = 'y', labelsize = 12, pad = 2)
 
 plt.tight_layout(rect = [0.05, 0.05, 0.95, 0.95], h_pad = 3.0, w_pad = 3.0)
-plt.suptitle("Density distribution of Soil Parameters", fontsize = 10)
+plt.suptitle("Density distribution of Soil Parameters", fontsize = 14)
 plt.show()
 
 # Density plot for soil parameters
 # Create a 2x2 subplot grid
-fig, axes = plt.subplots(2, 2, figsize = (10,8), 
+fig, axes = plt.subplots(2, 2, figsize = (12,10), 
   sharex = False, sharey = False)
 axes = axes.flatten()
 
 for ax, param in zip(axes, parameters):
     df_param = soil_long[soil_long['parameter'] == param]
     sns.kdeplot(df_param['value'], fill = True, alpha = 0.5, color = "steelblue", ax = ax)
-    ax.set_title(f"Density of {param}", fontsize = 6)
-    ax.set_xlabel("Value", fontsize = 6, labelpad = 1)
-    ax.set_ylabel("Density", fontsize = 5, labelpad = 1)
-    ax.tick_params(axis = 'x', labelsize = 5, pad = 1)
-    ax.tick_params(axis = 'y', labelsize = 5, pad = 1)
+    ax.set_title(f"Density of {param}", fontsize = 12)
+    ax.set_xlabel("Value", fontsize = 12, labelpad = 2)
+    ax.set_ylabel("Density", fontsize = 12, labelpad = 2)
+    ax.tick_params(axis = 'x', labelsize = 12, pad = 2)
+    ax.tick_params(axis = 'y', labelsize = 12, pad = 2)
     
 plt.tight_layout(rect = [0.05, 0.05, 0.95, 0.95], h_pad = 3.0, w_pad = 3.0)
-plt.suptitle("Density distribution of Soil Parameters", fontsize = 10)
+plt.suptitle("Density distribution of Soil Parameters", fontsize = 14)
 plt.show()
 
 # Box plot for soil parameters
 # Create a 2x2 subplot grid
-fig, axes = plt.subplots(2, 2, figsize = (10,8), 
+fig, axes = plt.subplots(2, 2, figsize = (12,10), 
   sharex = False, sharey = False)
 axes = axes.flatten()
 
 for ax, param in zip(axes, parameters):
     df_param = soil_long[soil_long['parameter'] == param]
     ax.boxplot(df_param['value'], patch_artist = True, boxprops = dict(facecolor = "steelblue"))
-    ax.set_title(f"Boxplot of {param}", fontsize = 6)
-    ax.set_xlabel(param, fontsize = 6, labelpad = 1)
-    ax.set_ylabel("Density", fontsize = 5, labelpad = 1)
-    ax.tick_params(axis = 'x', labelsize = 5, pad = 1)
-    ax.tick_params(axis = 'y', labelsize = 5, pad = 1)
+    ax.set_title(f"Boxplot of {param}", fontsize = 12)
+    ax.set_xlabel(param, fontsize = 12, labelpad = 2)
+    ax.set_ylabel("Value", fontsize = 12, labelpad = 2)
+    ax.tick_params(axis = 'y', labelsize = 12, pad = 2)
 
 plt.tight_layout(rect = [0.05, 0.05, 0.95, 0.95], h_pad = 3.0, w_pad = 3.0)
-plt.suptitle("Box plots of Soil Parameters", fontsize = 10)
+plt.suptitle("Box plots of Soil Parameters", fontsize = 14)
 plt.show()
 
 # Correlational Heatmaps
 fig, ax = plt.subplots(figsize = (6, 5))
 cor_matrix = soil_data.drop(columns = 'crop').corr()
 
-sns.heatmap(cor_matrix, annot=True, fmt=".2f", cmap="coolwarm",
-            vmin=-1, vmax=1, cbar=True, square=True,
-            linewidths=0.5, linecolor="white", ax=ax)
-ax.set_title("Correlation Matrix of Soil Parameters", fontsize = 8)
-plt.xticks(rotation = 45, ha = 'right')
-plt.yticks(rotation = 0)
-plt.tight_layout(rect = [0.05, 0.05, 0.95, 0.95], h_pad = 3.0, w_pad = 3.0)
-plt.show()
+sns.heatmap(cor_matrix, annot=True, fmt = ".2f", cmap = "coolwarm", vmin = -1, vmax = 1, cbar = True, square = True, linewidths = 0.5, linecolor="white", ax = ax)
+
+ax.set_title("Correlation Matrix of Soil Parameters", fontsize = 14)
+plt.xticks(rotation = 0, ha = 'right');
+plt.yticks(rotation = 0);
+plt.tight_layout(rect = [0.05, 0.05, 0.95, 0.95], h_pad = 3.0, w_pad = 3.0);
+plt.show();
 
 ```
 
-The results of the visualization shows that the soil parameters exhibit varying distributions, except for the `pH` values, which seem to be normally distributed. The other parameters, - Nitrogen (N), Phosphorous (P), and Potassium (K) show right-skewed distributions, indicating that most fields have lower levels of these nutrients, with a few fields having significantly higher levels. 
-- The presence of outliers is evident in the box plots, particularly for Nitrogen (N) and Potassium (K), which could potentially impact the performance of machine learning models. These outliers may represent field with unusual soil conditions
-or measurements\
-- The correlation matrix reveals that there are no strong correlations between the soil parameters, suggesting that each feature provides unique information about the soil conditions. Exception is that Phosphorous (P) and Potassium (K) shows a moderate correlation of 0.5,
-indicating that fields with higher levels of Phosphorous tend to have
-higher levels of Potassium as well. This insight could be useful for
-feature selection and model building.
+The results of the visualization shows that the soil parameters exhibit
+varying distributions, except for the `pH` values, which seem to be
+normally distributed. The other parameters,
+
+-   Nitrogen (`N`), Phosphorous (`P`), and Potassium (`K`) show
+    right-skewed distributions, indicating that most fields have lower
+    levels of these nutrients, with a few fields having significantly
+    higher levels.
+-   The presence of outliers is evident in the box plots, particularly
+    for Nitrogen (`N`) and Potassium (`K`), which could potentially
+    impact the performance of machine learning models. These outliers
+    may represent field with unusual soil conditions or measurements
+-   The correlation matrix reveals that there are no strong correlations
+    between the soil parameters, suggesting that each feature provides
+    unique information about the soil conditions. Exception is that
+    Phosphorous (`P`) and Potassium (`K`) shows a moderate correlation
+    of 0.5, indicating that fields with higher levels of Phosphorous
+    tend to have higher levels of Potassium as well. This insight could
+    be useful for feature selection and model building.
 
 ### Further investigation of the outlier values
 
@@ -379,7 +533,7 @@ The presence of outliers in the soil parameters is further investigated
 to understand their impact on the dataset and the potential implications
 for model performance.
 
-```{python outlier investigation, message = FALSE, warning, FALSE}
+```{python outlier inv, message = FALSE, warning = FALSE}
 
 # Identify outliers using IQR method
 def outlier_summary(x):
@@ -418,18 +572,23 @@ outlier_table = pd.concat(outlier_list, axis=0).reset_index(drop=True)
 cols = ['parameter'] + [c for c in outlier_table.columns if c != 'parameter']
 outlier_table = outlier_table[cols]
 
-outlier_table.style.set_table_attributes("class='table table-sm'")
+outlier = outlier_table.to_html(index = False, classes = "table table-sm table-striped table-hover")
+
+# Add CSS to center column headers
+outlier_summary_table = outlier.replace('<th>', '<th style="text-align:center">')
+HTML(outlier_summary_table)
 
 ```
 
 The outlier analysis reveals that each soil parameter has a varying
-number of outliers. 
-- Nitrogen (N) which does not have any outliers. 
-- Both Phosphorous (P) and Potassium (K) have a significant number of
-upper bound outliers, with 138 and 200 outliers respectively. 
-- The pH parameter has a smaller number of outliers, with 18 lower bound and 39
-upper bound outliers, suggesting that extreme pH values are less common
-but still present in the dataset.
+number of outliers.
+
+-   Nitrogen (N) which does not have any outliers.
+-   Both Phosphorous (P) and Potassium (K) have a significant number of
+    upper bound outliers, with 138 and 200 outliers respectively.
+-   The pH parameter has a smaller number of outliers, with 18 lower
+    bound and 39 upper bound outliers, suggesting that extreme pH values
+    are less common but still present in the dataset.
 
 Furthermore, the outliers are further investigated by visualizing their
 distribution across different crop types to understand if certain crops
@@ -437,7 +596,7 @@ are more associated with extreme soil conditions. This can provide
 insights into whether specific crops tend to thrive in fields with
 unusual soil measurements.
 
-```{python outlier by crop type}
+```{python outlier by crop type, message = FALSE, warning = FALSE}
 
 # Melt the outlier_table to long format
 outlier_long = outlier_table.melt(
@@ -446,6 +605,19 @@ outlier_long = outlier_table.melt(
     var_name='Quantile',
     value_name='Value'
 )
+
+# Defining the color map and line style for the quantile lines
+color_map = {
+    'Lower_threshold': 'red',
+    'Median': 'green',
+    'Upper_threshold': 'blue'
+}
+
+linestyle_map = {
+    'Lower_threshold': 'dashed',
+    'Median': 'solid',
+    'Upper_threshold': 'dotted'
+}
 
 # Create a 2x2 subplot grid
 fig, axes = plt.subplots(2, 2, figsize = (12,10), 
@@ -472,25 +644,20 @@ for ax, param in zip(axes, parameters):
       xmax = len(soil_data['crop'].unique())-0.5,
       colors = color_map[row['Quantile']],
       linestyles = linestyle_map[row['Quantile']],
-      linewidth = 0.8
+      linewidth = 1
     )
   # Labels and title
-  ax.set_title(param, fontsize = 5)
-  ax.set_xlabel("Crop Type", fontsize = 6, labelpad = 1)
-  ax.set_ylabel("Value", fontsize = 5, labelpad = 1)
-  ax.tick_params(axis = 'x', rotation = 90, labelsize = 5, pad = 0)
-  ax.tick_params(axis = 'y', labelsize = 5, pad = 1)
-
-# Remove empty subplots if parameters < 4
-if len(parameters) < len(axes):
-  for ax in axes[len(parameters):]:
-    ax.set_visible(False)
+  ax.set_title(param, fontsize = 12);
+  ax.set_xlabel("Crop Type", fontsize = 12);
+  ax.set_ylabel("Value", fontsize = 12, labelpad = 3);
+  ax.tick_params(axis = 'x', rotation = 90, labelsize = 12, pad = 2);
+  ax.tick_params(axis = 'y', labelsize = 12, pad = 2);
 
 # Main Title
-fig.suptitle("Outliers in Soil Parameters by Crop Type", fontsize = 10)
+fig.suptitle("Outliers in Soil Parameters by Crop Type", fontsize = 14);
 
 # Adjust layout to avoid overlap
-plt.tight_layout(rect = [0.05, 0.05, 0.95, 0.95], h_pad = 3.0, w_pad = 3.0)
+plt.tight_layout(rect = [0.05, 0.05, 0.95, 0.95], h_pad = 3.0, w_pad = 3.0);
 
 # Create custom_legend
 legend_lines = [
@@ -503,8 +670,8 @@ legend_lines = [
 fig.legend(
   legend_lines, 
   ['Lower_threshold', 'Median', 'Upper_threshold'],
-  loc = 'upper right', title = 'Quantiles', fontsize = 8
-)
+  loc = 'upper right', title = 'Quantiles', fontsize = 10
+);
 
 plt.show()
 
@@ -513,13 +680,13 @@ plt.show()
 The box plots of soil parameters by crop type show that,
 
 -   The outliers present are mostly upper bound outliers for Phosphorous
-    (P), and Potassium (K), while pH has both lower and upper bound
-    outliers and evenly distributed across the crop type. Nitrogen (N)
+    (`P`), and Potassium (`K`), while pH has both lower and upper bound
+    outliers and evenly distributed across the crop type. Nitrogen (`N`)
     does not exhibit any outliers.
--   The upper bound outliers of Phosphorous (P), and Potassium (K) are
-    being concentrated in specific crops such as grapes and apple. This
-    indicates that extreme soil conditions can occur in fields growing
-    different types of crops and the soil parameters can vary
+-   The upper bound outliers of Phosphorous (`P`), and Potassium (`K`)
+    are being concentrated in specific crops such as grapes and apple.
+    This indicates that extreme soil conditions can occur in fields
+    growing different types of crops and the soil parameters can vary
     significantly even within the same crop type.
 
 ### EDA Outcomes and Insights
@@ -534,19 +701,30 @@ The exploratory data analysis reveals that,
     that the credibility of the data is good and does not require any
     imputations or corrections.
 -   The soil parameters exhibit varying distributions, with Nitrogen
-    (N), Phosphorous (P), and Potassium (K) showing right-skewed
+    (`N`), Phosphorous (`P`), and Potassium (`K`) showing right-skewed
     distributions, while pH appears to be normally distributed.
 -   The correlation analysis indicates that there is a medium
-    correlations between the soil parameters Phosphorous (P) and
-    Potassium (K), suggesting that field with higher levels of P and K
-    tend to have higher levels of both nutrients.
--   The outliers are mostly upper bound, particularly in Phosphorous (P)
-    and Potassium (K), suggesting that some fields have unusual soil
-    conditions that are particular to specific crop type - grapes and
-    apple. This indicates that the outliers should be retained in the
-    dataset for model training, as they may provide valuable information
-    about the variability in soil conditions across different fields and
-    crops.
+    correlations between the soil parameters Phosphorous (`P`) and
+    Potassium (`K`), suggesting that field with higher levels of `P` and
+    `K` tend to have higher levels of both nutrients.
+-   The outliers are mostly upper bound, particularly in Phosphorous
+    (`P`) and Potassium (`K`), suggesting that some fields have unusual
+    soil conditions that are particular to specific crop type - grapes
+    and apple. This indicates that the outliers should be retained in
+    the dataset for model training, as they may provide valuable
+    information about the variability in soil conditions across
+    different fields and crops.
+
+***Note: From this point onward, the project will be presented through
+the completion of individual focus points of the project. In each
+subsequent chapter, the author will specify the focus point being
+addressed and provide the corresponding results, allowing readers to
+follow the progress and gain a clear overview of the remaining
+documentation.***
+
+***Primary Focus of this following documentation -** Identifying the
+single most influential soil parameter (N, P, K, pH) independently with
+the crop type.*
 
 # Machine Learning Models
 
@@ -567,8 +745,8 @@ In the initial phase, baseline models are built using all the features
 to establish a benchmark for performance. Subsequently, feature
 importance analysis is conducted to identify the single most influential
 soil feature that drives the predictions. This feature is then used to
-build simplified models, which are compared against the baseline models
-to evaluate their performance.
+build further models, which are compared against the baseline models to
+evaluate their performance.
 
 **Model Selection**\
 Given the multi-class classification nature of the problem and aim is on
@@ -579,10 +757,10 @@ variable with each soil parameters (N, P, K, pH).
 
 In this dataset, the target variable `crop` has 22 unique classes with
 equal distribution, indicating a multi-class classification problem. The
-models - `Logistic Regression` will be trained to predict the crop type
-based on each soil parameters (N, P, K, pH). Each model are evaluated
-based on the model metric and identify the best soil parameter for
-predicting the optimal crop type.
+`Multinomial Logistic Regression` model will be trained to predict the
+crop type based on indidual soil parameters (N, P, K, pH). Each model
+are evaluated based on the model metric and identify the best soil
+parameter for predicting the optimal crop type.
 
 **Data Split and Model Training**\
 The dataset is split into training and testing sets to evaluate model
@@ -591,7 +769,7 @@ performance on unseen data. A common split ratio is 70% for training and
 hyperparameter tuning is performed using grid search or random search
 methods to optimize model performance.
 
-```{python data split}
+```{python data split, message = FALSE, warning = FALSE}
 
 # Split into training and test datasets
 train_data, test_data = train_test_split(soil_data, test_size = 0.3, random_state = 42, stratify = soil_data['crop'])
@@ -616,17 +794,15 @@ models that can generalize well to unseen data. Now the split data is
 use for our model predictions.
 
 **Model Metric and Evaluation**\
-Selected models are evaluated using accuracy, precision, recall, and
-F1-score to assess their performance in predicting crop types using the
-soil parameters. Confusion matrices are also generated to visualize the
-model's classification performance across different crop classes. In
-this session, we define functions for calculating model evaluation
-metrics and visualizing variable importance of the model.
+Predicted Models are evaluated using model metrics such as accuracy,
+precision, recall, and F1-score to assess their performance in
+predicting crop types using the soil parameters. Confusion matrices are
+also generated to visualize the model's classification performance
+across different crop classes. In this session, we define functions for
+calculating model evaluation metrics and visualizing variable importance
+of the model.
 
-Although we calculate all the metric, we evaluate the model using the
-f1-score in the end, as f1 score has more weight in the end.
-
-```{python model eval func}
+```{python model eval func, message = FALSE, warning = FALSE}
 
 # Function to calculate metrics
 def model_metrics(true, predicted):
@@ -665,9 +841,23 @@ the crop type.
 
 ## Logistic Regression
 
-Multinomial logistic regression model is built using the function
-`multinom()` from the `nnet` package and looped with every soil
-feature/parameter to evaluate the performance using the model metrics.
+Multinomial logistic regression model is built and looped with every
+soil feature/parameter to evaluate the performance using the model
+metrics. To evaluate the predictive power of individual soil parameters,
+a feature-wise modeling approach was applied. In this step, separate
+multinomial logistic regression models were trained using each soil
+feature (N, P, K, and pH) independently to predict the target variable
+crop. For each model:
+
+-   Predictions were generated on the test dataset.
+-   Performance metrics were calculated using a custom evaluation
+    function (model_metrics).
+-   The results were stored in a summary dataframe, with each row
+    representing the performance of one soil parameter.
+
+Finally, the results were displayed in a formatted table, enabling a
+direct comparison of soil parameter effectiveness in predicting crop
+type.
 
 ```{python logistic regression, message = FALSE, warning = FALSE}
 
@@ -689,30 +879,85 @@ for feature in features:
   metrics['Feature'] = feature
     
   # Append results
-  feature_performance = pd.concat([feature_performance, metrics], ignore_index=True)
+  feature_performance = pd.concat([feature_performance, metrics], ignore_index=True);
 
 # Print feature-wise results
 print("\nSoil Parameter - wise Model Performance:")
-print(feature_performance)
+# Feature-wise model performance HTML
+HTML(feature_performance.to_html(index = True, classes="table table-sm table-striped table-hover"))
 
 ```
 
-#Result
+# Result
 
-```{python results}
+After evaluating the performance of individual soil parameters, the next
+step was to identify the single most predictive feature for crop
+classification. This was determined by selecting the parameter with the
+highest F1-score, as the F1-score balances both precision and recall,
+providing a robust measure of classification performance.
+
+The process involved:
+
+-   Extracting the row corresponding to the maximum F1-score from the
+    performance summary.
+-   Creating a structured dictionary (best_predictive_feature) and a
+    dataframe (best_predictive_feature_df) to store the name of the
+    best-performing feature along with its score.
+-   Displaying the results in a formatted table for clarity and
+    reporting purposes.
+
+This step highlights the soil parameter that contributes most
+effectively to predicting crop type, offering actionable insights for
+agricultural decision-making.
+
+```{python results, message = FALSE, warning = FALSE}
 
 # Identify best feature based on F1-score
 best_row = feature_performance.loc[feature_performance['F1_score'].idxmax()]
 
-# Create dictionary and DataFrame for best feature
+# Create dictionary and transform into a dataFrame for best feature
 best_predictive_feature = {
     "Feature": best_row['Feature'],
     "Score": best_row['F1_score']
 }
 
+# Create DataFrame for best feature
 best_predictive_feature_df = pd.DataFrame([best_predictive_feature])
 
 print("\nBest feature for predicting crop type:")
-print(best_predictive_feature_df)
+display(HTML(best_predictive_feature_df.to_html(index = True, classes="table table-sm table-striped table-hover")))
 
 ```
+
+The feature-wise model evaluation revealed that **Potassium (`K`)** is
+the best-performing soil parameter for predicting crop type, achieving
+an F1-score of **0.24**. While this score indicates that no single
+feature alone can strongly predict crop suitability, it does highlight
+that Potassium has the greatest individual influence among the soil
+parameters tested. This finding suggests that monitoring and managing
+Potassium levels in soil could play a critical role in guiding crop
+selection and improving agricultural planning.
+
+# Conclusion, Recommendations & Next Steps
+
+**Conclusions:** The results confirm that single-parameter models have
+limited predictive power due to the complexity of crop–soil
+interactions. However, identifying Potassium as the most influential
+soil parameter provides valuable direction for further model
+development.
+
+**Recommendations:** Farmers and agricultural advisors should prioritize
+the inclusion of Potassium data when making crop selection decisions,
+but it is important to consider it in combination with other soil
+parameters for better accuracy. Future modeling should integrate
+multiple features to capture the synergistic effects between Nitrogen,
+Phosphorous, Potassium, and pH.
+
+**Next Steps in the Sowing Seeds Project:** The next stage of the
+project will focus on developing **multi-feature machine learning
+models** that use all soil parameters together. This approach aims to
+significantly improve predictive accuracy and provide more reliable
+recommendations for crop planning. Additionally, advanced model
+evaluation techniques and feature importance analysis will be carried
+out to build a robust foundation for the broader *Sowing Seeds*
+initiative.
