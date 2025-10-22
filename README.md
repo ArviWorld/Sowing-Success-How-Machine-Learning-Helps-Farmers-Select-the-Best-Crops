@@ -1,24 +1,20 @@
 # Precision Modelling in Agriculture
-A farmer reached out to you as a machine learning expert seeking help to select the best crop for his field. Due to budget constraints, the farmer explained that he could only afford to measure one out of the four essential soil measures:  Nitrogen content ratio in the soil Phosphorous content ratio in the soil Potassium content ratio in the soil pH value of the soil The expert realized that this is a classic feature selection problem, where the objective is to pick the most important feature that could help predict the crop accurately.
-
-
-# Predicting the Invasive Species 'Gorse (Ulex europaeus)' on Banks Peninsula, New Zealand 
-
-**Land Cover Classification with Machine Learning Models in R**
-
-This project applies advanced machine learning techniques to classify land cover and predict the spread of the invasive plant species *Gorse (Ulex europaeus)* on Banks Peninsula, New Zealand. The models are trained on satellite imagery and geospatial datasets using R. A short statement and executive summary is given below. 
+This project applies advanced data analytics and machine learning techniques to support crop selection and soil management in the Sowing Success Project. Models are developed to predict crop suitability based on soil parameters, leveraging field data and geospatial information. Insights from these analyses guide farmers in optimizing sowing strategies and improving agricultural planning. 
 
 ---
 ## Project Structure
 
-- `data/` – Raw and pre-processed datasets (e.g., Sentinel imagery, land cover maps)
-- `report.Rmd` – RMarkdown file containing the full analysis
-- `report.html` – Rendered HTML report
+- `data/` – Raw and pre-processed datasets (e.g., Soil and Crop Type)
+- `report (Python).Rmd` – RMarkdown file containing the full analysis using Python
+- `report (R).Rmd` – RMarkdown file containing the full analysis using R 
+- `report--Python-.html` – Rendered HTML report using Python
+- `report--R-.html` – Rendered HTML report using R 
 - `README.md` – Project description and documentation
 
 ---
 
-> See the full report: [`Report.html`](./Report.html)
+> See the full report: [`Report--Python-.html`](./Report--Python-.html)
+> See the full report: [`Report--R-.html`](./Report--R-.html.html)
 
 ---
 # Statements {#statements .unnumbered}
