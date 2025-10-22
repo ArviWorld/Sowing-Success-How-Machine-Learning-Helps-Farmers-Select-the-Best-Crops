@@ -139,7 +139,7 @@ suitability.
     models to capture their synergistic effects.
 -   Develop **multi-feature machine learning models** in the next phase
     of the *Sowing Seeds Project* to enhance prediction accuracy and
-    support data-driven agricultural planning.\
+    support data-driven agricultural planning.
 
 # Introduction {#introduction}
 
