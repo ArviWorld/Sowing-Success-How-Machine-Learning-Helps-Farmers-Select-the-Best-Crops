@@ -3,7 +3,7 @@ title: "Sowing Success: How Machine Learning Helps Farmers Select the Best Crops
 subtitle: "Building multi-class classification models to predict the Crop Type and identify the single most importance feature for predictive performance"
 dataset_by: "Dataset provided by Datacamp"
 author: "Aravindh Venkatraman"
-date: "21 September 2025"
+date: "30 September 2025"
 output:
   html_document:
     toc: true
@@ -28,10 +28,8 @@ editor_options:
     Project](#aim-and-methodology-of-this-project)
 3.  [Exploratory Data Analysis - EDA](#exploratory-data-analysis-EDA)
 4.  [Machine Learning Model](#machine-learning-model)
-5.  [Machine Learning Model - After Feature
-    Engineering](#machine-learning-model-after-feature-engineering)
-6.  [Results & Discussion](#results-&-discussions)
-7.  [Conclusion, Recommendations & Next Steps](#conclusion)
+5.  [Results & Discussion](#results-&-discussions)
+6.  [Conclusion, Recommendations & Next Steps](#conclusion)
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
@@ -127,8 +125,21 @@ actionable insights to farmers, enabling smarter crop selection and
 promoting sustainable agricultural practices.
 
 **Results**\
+The analysis identified **Potassium (K)** as the most influential soil
+parameter for predicting crop type, achieving the highest F1-score
+(0.24). While individual parameters alone show limited predictive power,
+Potassium stands out as the strongest single indicator influencing crop
+suitability.
 
-**Key recommendations**\
+**Key recommendations**
+
+-   **Prioritize Potassium data** in crop selection and soil management
+    decisions.
+-   Combine **multiple soil parameters** (N, P, K, and pH) in future
+    models to capture their synergistic effects.
+-   Develop **multi-feature machine learning models** in the next phase
+    of the *Sowing Seeds Project* to enhance prediction accuracy and
+    support data-driven agricultural planning.\
 
 # Introduction {#introduction}
 
@@ -172,42 +183,58 @@ This dual focus on technical model development and practical
 agricultural implications ensures that the outcomes are relevant both
 academically and in real-world agricultural systems.
 
+***Note: From this point onward, the project will be presented through
+the completion of individual focus points of the project. In each
+subsequent chapter, the author will specify the focus point being
+addressed and provide the corresponding results, allowing readers to
+follow the progress and gain a clear overview of the remaining
+documentation.***
+
+***Primary Focus of this following documentation -** Identifying the
+single most influential soil parameter (N, P, K, pH) independently with
+the crop type.*
+
 **Methodology**\
 The project applies multi-class classification machine learning models
 to predict crop suitability from soil parameters. Key steps include:
 
--   **Data Exploration and Preprocessing** - Understanding the feature
-    distribution in the dataset, handling missing values, and preparing
-    the data for modelling. - Conducted descriptive statistics and
-    visualization of soil parameters. - Identified outliers in N, P, K,
-    and pH, simulating real-world soil variability. - Encoded the
-    categorical target variable (crop) for compatibility with machine
-    learning algorithms.
--   **Feature Analysis and Selection** - Analyzing the importance and
-    contribution of individual soil parameters to crop selection. -
-    Analyzed the distribution and variance of each soil parameter. -
-    Investigated correlations between features and crop classes. -
-    Selected each feature individually to assess independent predictive
-    power.
--   **Model Selection, Development and Training** - Implemented machine
-    learning models suitable for multi-class classification, including:
-    -   Logistic Regression (multinomial setting)
-    -   Decision Trees
-    -   Random Forest Classifiers
-    -   Support Vector Machines (SVM)
-    -   Trained separate models for each soil feature (N, P, K, pH).
-    -   Built combined-feature models to evaluate improvements over
-        single-feature models.
--   **Model Evaluation and Training** - Assessed performance using
-    metrics appropriate for multi-class classification:
+-   **Data Exploration and Preprocessing**
+
+    -   Understanding the feature distribution in the dataset, handling
+        missing values, and preparing the data for modelling.
+    -   Conducted descriptive statistics and visualization of soil
+        parameters.
+    -   Identified outliers in N, P, K, and pH, simulating real-world
+        soil variability.
+    -   Encoded the categorical target variable (crop) for compatibility
+        with machine learning algorithms.
+
+-   **Feature Analysis and Selection**
+
+    -   Analyzing the importance and contribution of individual soil
+        parameters to crop selection.
+    -   Analyzed the distribution and variance of each soil parameter.
+    -   Investigated correlations between features and crop classes.
+    -   Selected each feature individually to assess independent
+        predictive power.
+
+-   **Model Selection, Development and Training** Implemented machine
+    learning models suitable for multi-class classification - Logistic
+    Regression. Trained separate models for each soil feature (N, P, K,
+    pH). Built combined-feature models to evaluate improvements over
+    single-feature models.
+
+-   **Model Evaluation and Training** Assessed performance using metrics
+    appropriate for multi-class classification:
+
     -   Accuracy
+
     -   Precision, Recall, F1-score (per class and macro-averaged)
-    -   Confusion Matrix for misclassification analysis
+
+    -   Confusion Matrix for classifications analysis
+
     -   Compared results across features and models to identify the most
         influential parameter.
--   **Feature Importance Extraction** - For ensemble models (Random
-    Forest), calculated feature importance scores. - Cross-validated
-    findings with independent feature-level predictive results.
 
 The outcome of this study demonstrates how data-driven approaches can
 empower farmers to make informed decisions about crop selection based on
@@ -242,12 +269,6 @@ following variables:
 This dataset provides a foundation for examining how soil chemistry
 correlates with agricultural outcomes and for building models that
 predict suitable crops based on soil characteristics.
-
-This includes, - examining the range, central tendency, and variability
-of each soil parameter. - identifying and handling missing or duplicate
-values to ensure data quality - preparing the dataset which includes
-feature scaling, encoding, and any necessary transformation for
-facilitating accurate predictive modelling.
 
 ## Load required libraries
 
@@ -331,17 +352,17 @@ variability of each soil parameter. From the descriptive statistics
 table, the distribution of the soil parameters shows their ranges and
 variability. For instance,
 
--   Nitrogen (N) content ranges from 0 to 140, with a mean of
+-   `Nitrogen (N)` content ranges from 0 to 140, with a mean of
     approximately 53.5, indicating a wide variation in nitrogen levels
     across different fields.
--   Phosphorous (P) and Potassium (K) also exhibit significant
+-   `Phosphorous (P)` and `Potassium (K)` also exhibit significant
     variability, with means of around 54.5 and 48.3, respectively.
--   The pH values range from 3.5 to 9.0, with a mean of approximately
+-   The `pH` values range from 3.5 to 9.0, with a mean of approximately
     6.3, suggesting that most soils in the dataset are slightly acidic
     to neutral.
 
-The presence of minimum values of 0 for N, P, and K indicates that some
-fields may lack these essential nutrients, which could impact crop
+The presence of minimum values of 0 for `N, P, and K` indicates that
+some fields may lack these essential nutrients, which could impact crop
 growth. Overall, the dataset appears to be well-distributed across the
 different soil parameters, providing a solid foundation for building
 predictive models.
@@ -384,7 +405,7 @@ visualizations include histograms, box plots, and correlation matrices.
 # Histograms for soil parameters
 soil_data %>%
   gather(key = "parameter", value = "value", -crop) %>%
-  ggplot(aes(x = value)) +
+  ggplot(aes(x = value, fill = parameter)) +
   geom_histogram(binwidth = 1, fill = "steelblue") +
   facet_wrap(~ parameter, scales = "free") +
   labs(title = "Distribution of Soil Parameters", 
@@ -438,12 +459,12 @@ normally distributed. The other parameters,
 -   The correlation matrix reveals that there are no strong correlations
     between the soil parameters, suggesting that each feature provides
     unique information about the soil conditions. Exception is that
-    Phosphorous (`P`) and Potassium (`K`) shows a moderate correlation
-    of 0.5, indicating that fields with higher levels of Phosphorous
-    tend to have higher levels of Potassium as well. This insight could
-    be useful for feature selection and model building.
+    Phosphorous (`P`) and Potassium (`K`) shows a high correlation of
+    0.75, indicating that fields with higher levels of Phosphorous tend
+    to have higher levels of Potassium as well. This insight could be
+    useful for feature selection and model building.
 
-### Further investigation of the outlier values
+### Further investigation of the outliers values
 
 The presence of outliers in the soil parameters is further investigated
 to understand their impact on the dataset and the potential implications
@@ -548,9 +569,10 @@ The box plots of soil parameters by crop type show that,
     are being concentrated in specific crops such as grapes and apple.
     This indicates that extreme soil conditions can occur in fields
     growing different types of crops and the soil parameters can vary
-    significantly even within the same crop type.
+    significantly even within the same crop type. This aligns well with
+    the correlation matrix.
 
-### EDA Outcomes and Insights
+### Summary of EDA Outcomes and Insights
 
 The exploratory data analysis reveals that,
 
@@ -597,10 +619,10 @@ robust performance across different crop types. Therefore, picking a
 model that is robust to outliers will be important for this project.
 
 The model development process involves selecting appropriate machine
-learning algorithms, training the models on the preprocessed data, and
-tuning hyperparameters for optimal performance. The models are evaluated
-using metrics such as accuracy, precision, recall, and F1-score to
-assess their effectiveness in predicting crop types.
+learning algorithms, training the models on the preprocessed validated
+data, and tuning hyperparameters for optimal performance. The models are
+evaluated using metrics such as accuracy, precision, recall, and
+F1-score to assess their effectiveness in predicting crop types.
 
 In the initial phase, baseline models are built using all the features
 to establish a benchmark for performance. Subsequently, feature
@@ -609,7 +631,8 @@ soil feature that drives the predictions. This feature is then used to
 build further models, which are compared against the baseline models to
 evaluate their performance.
 
-**Model Selection**\
+## Model Selection
+
 Given the multi-class classification nature of the problem and aim is on
 evaluating the predictive performance of individual soil parameters (N,
 P, K, pH) in determining the crop type and identifying the single most
@@ -619,11 +642,12 @@ variable with each soil parameters (N, P, K, pH).
 In this dataset, the target variable `crop` has 22 unique classes with
 equal distribution, indicating a multi-class classification problem. The
 `Multinomial Logistic Regression` model will be trained to predict the
-crop type based on indidual soil parameters (N, P, K, pH). Each model
+crop type based on individual soil parameters (N, P, K, pH). Each model
 are evaluated based on the model metric and identify the best soil
 parameter for predicting the optimal crop type.
 
-**Data Split and Model Training**\
+## Data Split and Model Training
+
 The dataset is split into training and testing sets to evaluate model
 performance on unseen data. A common split ratio is 70% for training and
 30% for testing. The models are trained using the training set, and
@@ -656,7 +680,8 @@ maintained in both sets. This stratified splits helps in building robust
 models that can generalize well to unseen data. Now the split data is
 use for our model predictions.
 
-**Model Metric and Evaluation**\
+## Model Metric and Evaluation
+
 Predicted Models are evaluated using model metrics such as accuracy,
 precision, recall, and F1-score to assess their performance in
 predicting crop types using the soil parameters. Confusion matrices are
@@ -701,14 +726,14 @@ model_metrics <- function(true, predicted) {
 
 ```
 
-# Machine Learning Model {#machine-learning-model}
+# Model Fitting {#machine-learning-model}
 
 The machine learning models are built using the training dataset, and
 their performance is evaluated on the testing dataset. The models are
 trained using the soil parameters (N, P, K, pH) as features to predict
 the crop type.
 
-## Logistic Regression
+### Logistic Regression
 
 Multinomial logistic regression model is built and looped with every
 soil feature/parameter to evaluate the performance using the model
@@ -737,7 +762,8 @@ features <- c("N", "P", "K", "pH")
 # Building a model via looping over the features
 for (feature in features) {
   # Training the model
-  model <- multinom(as.formula(paste("crop ~ ", feature)), data = train_data, trace = FALSE)
+  model <- multinom(as.formula(paste("crop ~ ", feature)),
+                    data = train_data, trace = FALSE)
   
   # Predict the model using test data
   pred <- predict(model, newdata = test_data[, feature, drop = FALSE])
@@ -751,8 +777,8 @@ for (feature in features) {
 }
 
 # Print the feature wise metrics results
-  kable(feature_performance, caption = "Soil Parameter - wise Model Performance") %>%
-          kable_styling(full_width = F, position = "center")
+kable(feature_performance, caption = "Soil Parameter - wise Model Performance") %>%
+    kable_styling(full_width = F, position = "center")
 
 ```
 
@@ -763,16 +789,6 @@ step was to identify the single most predictive feature for crop
 classification. This was determined by selecting the parameter with the
 highest F1-score, as the F1-score balances both precision and recall,
 providing a robust measure of classification performance.
-
-The process involved:
-
--   Extracting the row corresponding to the maximum F1-score from the
-    performance summary.
--   Creating a structured dictionary (best_predictive_feature) and a
-    dataframe (best_predictive_feature_df) to store the name of the
-    best-performing feature along with its score.
--   Displaying the results in a formatted table for clarity and
-    reporting purposes.
 
 This step highlights the soil parameter that contributes most
 effectively to predicting crop type, offering actionable insights for
@@ -794,11 +810,9 @@ best_predictive_feature_df <- data.frame(
   Score = best_row$F1_score
 )
 
-print(best_predictive_feature)
-
 # Display the best feature
 kable(best_predictive_feature_df, caption = "Best feature for predicting crop type") %>%
-          kable_styling(full_width = F, position = "center")
+  kable_styling(full_width = F, position = "center")
 
 ```
 
@@ -813,24 +827,28 @@ selection and improving agricultural planning.
 
 # Conclusion, Recommendations & Next Steps
 
-**Conclusions:** The results confirm that single-parameter models have
-limited predictive power due to the complexity of crop–soil
-interactions. However, identifying Potassium as the most influential
-soil parameter provides valuable direction for further model
-development.
+## Conclusions
 
-**Recommendations:** Farmers and agricultural advisors should prioritize
-the inclusion of Potassium data when making crop selection decisions,
-but it is important to consider it in combination with other soil
-parameters for better accuracy. Future modeling should integrate
-multiple features to capture the synergistic effects between Nitrogen,
-Phosphorous, Potassium, and pH.
+The results confirm that single-parameter models have limited predictive
+power due to the complexity of crop–soil interactions. However,
+identifying Potassium as the most influential soil parameter provides
+valuable direction for further model development.
 
-**Next Steps in the Sowing Seeds Project:** The next stage of the
-project will focus on developing **multi-feature machine learning
-models** that use all soil parameters together. This approach aims to
-significantly improve predictive accuracy and provide more reliable
-recommendations for crop planning. Additionally, advanced model
-evaluation techniques and feature importance analysis will be carried
-out to build a robust foundation for the broader *Sowing Seeds*
+## Recommendations
+
+Farmers and agricultural advisers should prioritize the inclusion of
+Potassium data when making crop selection decisions, but it is important
+to consider it in combination with other soil parameters for better
+accuracy. Future modeling should integrate multiple features to capture
+the synergistic effects between Nitrogen, Phosphorous, Potassium, and
+pH.
+
+## Next Steps in the Sowing Seeds Project
+
+The next stage of the project will focus on developing **multi-feature
+machine learning models** that use all soil parameters together. This
+approach aims to significantly improve predictive accuracy and provide
+more reliable recommendations for crop planning. Additionally, advanced
+model evaluation techniques and feature importance analysis will be
+carried out to build a robust foundation for the broader *Sowing Seeds*
 initiative.
